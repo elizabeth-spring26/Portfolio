@@ -83,13 +83,13 @@ export type Project = {
 
 const allProjects: Project[] = [
   {
-    slug: "voices-for-vietnam",
-    title: "Voices for Vietnam",
-    italic: "Vietnam",
+    slug: "reconnecting-through-voice",
+    title: "Reconnecting Through Voice",
+    italic: "Voice",
     role: "Founder & Researcher",
     stat: "AI voice restoration research in Vietnam, supported by ElevenLabs.",
     mapTags: ["AI", "Social Impact", "Voice"],
-    media: "voices-for-vietnam",
+    media: "reconnecting-through-voice",
     featured: true,
     tags: [],
     lines: [],

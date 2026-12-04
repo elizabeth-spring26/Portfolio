@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll } from "framer-motion";
 
 /**
  * Full circle: a thin lantern-orange thread from the lantern on the city's
- * water back up the page to Voices for Vietnam. It runs down the right margin
+ * water back up the page to Reconnecting Through Voice. It runs down the right margin
  * and draws itself in as you scroll. Measured from two anchors:
  * [data-thread-start] and [data-thread-end]. Hidden on phones, where the
  * margin is too narrow.
@@ -13,7 +13,12 @@ import { motion, useReducedMotion, useScroll } from "framer-motion";
 export function LanternThread() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [geo, setGeo] = useState<{ w: number; h: number; d: string } | null>(null);
+  const [geo, setGeo] = useState<{
+    w: number;
+    h: number;
+    d: string;
+    end: { x: number; y: number };
+  } | null>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   useEffect(() => {
@@ -37,7 +42,7 @@ export function LanternThread() {
         `L${m} ${e.y - 320}`,
         `C${m} ${e.y - 120} ${e.x + 120} ${e.y - 140} ${e.x} ${e.y}`,
       ].join(" ");
-      setGeo({ w, h: box.height, d });
+      setGeo({ w, h: box.height, d, end: e });
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -62,7 +67,7 @@ export function LanternThread() {
             strokeLinecap="round"
             style={{ pathLength: reduce ? 1 : scrollYProgress, opacity: 0.85 }}
           />
-          <circle cx={geo.d.split(" ")[0].slice(1)} cy={geo.d.split(" ")[1]} r="4" fill="rgb(var(--lantern))" />
+          <circle cx={geo.end.x} cy={geo.end.y} r="4" fill="rgb(var(--lantern))" />
         </svg>
       )}
     </div>

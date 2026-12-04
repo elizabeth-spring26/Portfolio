@@ -7,7 +7,7 @@ import { Lantern } from "@/components/scenery/motifs";
 /**
  * The next chapter: a city across the water, hazy and glowing in the
  * distance. NYC-inspired, not a real skyline. A lantern floats over the
- * water; its thread runs back up the page to Voices for Vietnam.
+ * water; its thread runs back up the page to Reconnecting Through Voice.
  */
 export function ContactSection() {
   return (

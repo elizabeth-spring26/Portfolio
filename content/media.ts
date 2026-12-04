@@ -28,7 +28,7 @@ export const media = {
   },
 
   // ── Project blocks ─────────────────────────────────────────────────
-  "voices-for-vietnam": {
+  "reconnecting-through-voice": {
     src: "/projects/voices-for-vietnam.png",
     alt: "ElevenLabs and Babson College logos",
     width: 1468,
@@ -46,8 +46,13 @@ export const media = {
     height: 721,
     position: "50% 60%",
   },
-  // TODO: Elizabeth to send a photo. Until then, a painted placeholder shows.
-  "small-business-ai-bootcamp": null,
+  "small-business-ai-bootcamp": {
+    src: "/projects/g1000.png",
+    alt: "The G1000 Program team in their Generator shirts at Babson's AI lab",
+    width: 817,
+    height: 537,
+    position: "50% 50%",
+  },
   "squishy-shop": {
     src: "/projects/squishy.jpg",
     alt: "Elizabeth using hand tracking to squish a virtual wax squishy, which fractures on screen",

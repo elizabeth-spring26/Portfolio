@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { WatercolorDefs } from "@/components/scenery/watercolor";
 
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+// Jost (variable, latin) self-hosted: fetching it from Google failed on Vercel builds.
+const jost = localFont({
+  src: "./fonts/jost-latin.woff2",
+  weight: "300 500",
   variable: "--font-heading",
   display: "swap",
 });

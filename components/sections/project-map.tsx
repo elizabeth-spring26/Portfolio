@@ -32,7 +32,7 @@ function Visual({ project }: { project: Project }) {
   const frame = "absolute inset-0 h-full w-full";
 
   if (project.featured) {
-    // Voices for Vietnam: the logos on a card, set in the village it comes home to.
+    // Reconnecting Through Voice: the logos on a card, set in the village it comes home to.
     return (
       <>
         <FlatScene layers={vietnamLayers()} className={frame} />
