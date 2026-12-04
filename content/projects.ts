@@ -1,3 +1,5 @@
+import { media, type Media, type MediaKey } from "./media";
+
 /**
  * Selected work. Verified facts only: every line here is already true on the
  * live site or was written by Elizabeth. Optional fields stay empty rather than
@@ -36,14 +38,30 @@ export type Writeup = {
 export type Project = {
   slug: string;
   title: string;
-  /** The one word in the title set in display italic. Must appear in `title`. */
+  /** The one word in the title set in accent colour. Must appear in `title`. */
   italic: string;
+
+  // ── Project map block: image + name | role + ONE line + 2–3 tags ──
+  /** Shown after the name as "Name | Role". Leave out when unknown. */
+  role?: string;
+  /** The one stat or line on the block. Her words, cut, never rephrased. */
+  stat: string;
+  /** 2–3 small uppercase tags on the block. */
+  mapTags: string[];
+  /** Key into content/media.ts. A null entry shows a painted placeholder. */
+  media: MediaKey;
+  /** The one larger block on the map, joined to the city by the lantern thread. */
+  featured?: boolean;
+  /** Kept in the data but not shown anywhere (no block, no page) until she adds it back. */
+  hidden?: boolean;
+
+  // ── Case study page (only for projects with lines or a writeup) ──
   tags: string[];
-  status: "Shipped" | "In progress" | "Ongoing" | "In testing";
+  status?: "Shipped" | "In progress" | "Ongoing" | "In testing";
   /** Mono eyebrow on the case study page: role / timeline / team, where known. */
-  meta: string;
+  meta?: string;
   /** One-line TL;DR on the case study page. */
-  tldr: string;
+  tldr?: string;
   /** Unlabelled one-line summary shown in the Work list instead of `lines`. */
   summary?: string;
   /** The labelled lines shown in the Work list (Problem first, Result last). */
@@ -51,7 +69,7 @@ export type Project = {
   /** Full browser-tab / link-preview title, when it should differ from the default. */
   metaTitle?: string;
   writeup?: Writeup;
-  image?: ProjectImage;
+  image?: ProjectImage | Media;
   /** A built-in HTML visual used instead of a photo. */
   visual?: "cash-card";
   /** Case study sections beyond the lines above. Leave empty until written. */
@@ -63,10 +81,28 @@ export type Project = {
   >;
 };
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
+  {
+    slug: "voices-for-vietnam",
+    title: "Voices for Vietnam",
+    italic: "Vietnam",
+    role: "Founder & Researcher",
+    stat: "AI voice restoration research in Vietnam, supported by ElevenLabs.",
+    mapTags: ["AI", "Social Impact", "Voice"],
+    media: "voices-for-vietnam",
+    featured: true,
+    tags: [],
+    lines: [],
+  },
   {
     // The firm may be named. Never name any individual person in this entry.
     slug: "law-firm-intake",
+    // Hidden until she says it's finished. Delete this line to bring it back.
+    hidden: true,
+    role: "Client project",
+    stat: "15–20 weekly inquiries for a three-attorney firm",
+    mapTags: ["Process mapping", "Claude API", "Client project"],
+    media: "law-firm-intake",
     title: "AI Intake Tool for Greene and Hafer",
     italic: "Intake",
     tags: ["Process mapping", "Claude API", "Client project"],
@@ -124,6 +160,10 @@ export const projects: Project[] = [
   },
   {
     slug: "daily-cash-agent",
+    role: "Client project for David Reinfeld",
+    stat: "Replaces checking 6 different bank accounts by hand.",
+    mapTags: ["AI Agent", "Plaid", "Fintech"],
+    media: "daily-cash-agent",
     title: "Daily Cash Agent",
     italic: "Cash",
     tags: ["AI Agent", "Plaid", "Fintech"],
@@ -152,6 +192,10 @@ export const projects: Project[] = [
   },
   {
     slug: "babson-ai-hackathon",
+    role: "The Generator, Babson's AI Lab",
+    stat: "3 sponsors, 500+ students, 50 schools",
+    mapTags: ["Partnerships", "Community"],
+    media: "babson-ai-hackathon",
     title: "Babson's Largest AI Hackathon",
     italic: "Hackathon",
     tags: ["Partnerships", "Community"],
@@ -172,62 +216,14 @@ export const projects: Project[] = [
         text: "3 sponsors (Anthropic, GitHub, and Cursor) and 500+ students from 50 schools at a full-day AI hackathon.",
       },
     ],
-    image: {
-      src: "/projects/buildathon.png",
-      alt: "Hackathon participants with The Generator banner outside Richard Knight Auditorium, Babson College",
-      width: 1109,
-      height: 721,
-      position: "50% 60%",
-    },
-  },
-  {
-    slug: "ai-sales-agents",
-    title: "AI Sales Agents",
-    italic: "Sales",
-    tags: ["AI Agents", "n8n", "B2B"],
-    status: "Shipped",
-    meta: "B2B · Automation",
-    tldr: "Agents that keep a deal moving after the discovery call.",
-    lines: [
-      {
-        label: "Problem",
-        text: "B2B pipelines lose deals in the gap after a discovery call.",
-      },
-      {
-        label: "What I built",
-        text: "Agents that qualify leads, draft personalized follow-ups, and hold context across client conversations.",
-      },
-      {
-        label: "Result",
-        text: "Post-call follow-up and stakeholder tracking run without a human in the loop.",
-      },
-    ],
-  },
-  {
-    slug: "newsletter-ai-automation",
-    title: "Newsletter AI Automation",
-    italic: "Newsletter",
-    tags: ["AI Agents", "Claude Code", "Content"],
-    status: "Shipped",
-    meta: "AI Agent · Content",
-    tldr: "An executive briefing that researches and drafts itself.",
-    lines: [
-      {
-        label: "Problem",
-        text: "C-suite readers needed a briefing nobody had hours to research.",
-      },
-      {
-        label: "What I built",
-        text: "Agents that monitor sources, extract key insights, and draft executive-ready summaries.",
-      },
-      {
-        label: "Result",
-        text: "Hours of manual research a week, removed.",
-      },
-    ],
+    image: media["babson-ai-hackathon"],
   },
   {
     slug: "small-business-ai-bootcamp",
+    role: "Student Lead",
+    stat: "80+ small business owners advised",
+    mapTags: ["AI Consulting", "API Keys", "MCPs"],
+    media: "small-business-ai-bootcamp",
     title: "Small Business AI Bootcamp (G1000 Program)",
     italic: "Bootcamp",
     tags: ["AI Consulting", "API Keys", "MCPs"],
@@ -249,8 +245,29 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    // Name from the game's own title screen. No role given yet.
+    slug: "squishy-shop",
+    title: "Squishy Shop",
+    italic: "Squishy",
+    stat: "Hand-tracked wax squishy game using MediaPipe per-finger gestures",
+    mapTags: ["MediaPipe", "WebGL", "Web Audio"],
+    media: "squishy-shop",
+    tags: [],
+    lines: [],
+  },
 ];
 
+/** Everything shown on the site, in map order. */
+export const projects = allProjects.filter((p) => !p.hidden);
+
+/** Projects with enough real content for a case study page. */
+export const caseStudies = projects.filter((p) => p.writeup || p.lines.length > 0);
+
+export function hasCaseStudy(p: Project) {
+  return caseStudies.includes(p);
+}
+
 export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
+  return caseStudies.find((p) => p.slug === slug);
 }

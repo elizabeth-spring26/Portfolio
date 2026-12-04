@@ -89,11 +89,11 @@ export function ProofBar() {
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
 
   return (
-    <section aria-label="Proof" className="border-y border-stroke bg-ink py-10">
-      <div ref={ref} className="shell grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+    <section aria-label="Proof" className="relative z-10 py-10 md:py-12">
+      <div ref={ref} className="shell grid grid-cols-2 gap-x-6 gap-y-8 border-y border-dashed border-ink/25 py-8 md:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label}>
-            <p className="tnum font-display text-5xl italic leading-none md:text-6xl">
+            <p className="tnum font-heading text-4xl font-light leading-none tracking-[0.04em] text-cobalt md:text-5xl">
               <Count stat={s} start={inView} />
             </p>
             <p className="label mt-3 text-muted">{s.label}</p>
@@ -104,7 +104,7 @@ export function ProofBar() {
                     href={src.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[10px] text-cream/40 transition-colors duration-300 hover:text-cream"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] text-ink/55 transition-colors duration-300 hover:text-ink"
                   >
                     {src.label}
                     <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />

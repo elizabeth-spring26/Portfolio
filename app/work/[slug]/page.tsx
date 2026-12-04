@@ -8,13 +8,13 @@ import { ContactSection } from "@/components/sections/contact";
 import { Emph, StatusPill } from "@/components/ui/editorial";
 import { FadeUp } from "@/components/ui/fade-up";
 import { CashCard } from "@/components/ui/cash-card";
-import { getProject, projects, type Project, type Writeup } from "@/content/projects";
+import { caseStudies, getProject, type Project, type Writeup } from "@/content/projects";
 import { site } from "@/content/site";
 
 type Params = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return caseStudies.map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }: Params): Metadata {
@@ -38,7 +38,7 @@ function Screenshot({ shot }: { shot: Shot & { src: string } }) {
   return (
     <figure>
       <div
-        className="relative w-full overflow-hidden border border-stroke bg-surface"
+        className="relative w-full overflow-hidden border border-stroke bg-mist"
         style={{ aspectRatio: shot.width && shot.height ? `${shot.width} / ${shot.height}` : "16 / 10" }}
       >
         <Image
@@ -67,10 +67,10 @@ function WriteupBody({ writeup }: { writeup: Writeup }) {
                 {s.bullets && (
                   <ul className="mt-6 space-y-5">
                     {s.bullets.map((b) => (
-                      <li key={b.text} className="flex gap-4 text-lg leading-relaxed text-cream/90">
-                        <span className="mt-[0.7em] h-px w-4 shrink-0 bg-cream/50" aria-hidden="true" />
+                      <li key={b.text} className="flex gap-4 text-lg leading-relaxed text-ink/90">
+                        <span className="mt-[0.7em] h-px w-4 shrink-0 bg-ink/50" aria-hidden="true" />
                         <span>
-                          {b.lead && <span className="text-cream">{b.lead} </span>}
+                          {b.lead && <span className="text-ink">{b.lead} </span>}
                           {b.text}
                         </span>
                       </li>
@@ -149,8 +149,8 @@ export default function CaseStudy({ params }: Params) {
   const project = getProject(params.slug);
   if (!project) notFound();
 
-  const i = projects.indexOf(project);
-  const next = projects[(i + 1) % projects.length];
+  const i = caseStudies.indexOf(project);
+  const next = caseStudies[(i + 1) % caseStudies.length];
   const sections = sectionsFor(project);
   const { image, visual } = project;
   // The image sits after the problem, before the decisions.
@@ -159,23 +159,23 @@ export default function CaseStudy({ params }: Params) {
   return (
     <>
       <Nav />
-      <main id="main" className="bg-ink pt-32 md:pt-40">
+      <main id="main" className="bg-paper pt-32 md:pt-40">
         <article className="shell">
           <Link
             href="/#work"
-            className="label text-muted transition-colors duration-300 hover:text-cream"
+            className="label text-muted transition-colors duration-300 hover:text-ink"
           >
             {project.writeup ? "← Back to work" : "← All work"}
           </Link>
 
           <header className="mt-10 max-w-4xl">
             {project.meta && <p className="label mb-5 text-muted">{project.meta}</p>}
-            <h1 className=" text-5xl leading-[1.02] tracking-tight md:text-7xl">
+            <h1 className="text-5xl leading-[1.02] tracking-tight md:text-7xl">
               <Emph text={project.title} word={project.italic} />
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-cream/85">{project.tldr}</p>
+            {project.tldr && <p className="mt-6 max-w-2xl text-lg text-ink/85">{project.tldr}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <StatusPill status={project.status} />
+              {project.status && <StatusPill status={project.status} />}
               <span className="label text-muted">{project.tags.join(" · ")}</span>
             </div>
           </header>
@@ -195,7 +195,7 @@ export default function CaseStudy({ params }: Params) {
 
                 {visual === "cash-card" && idx === imageAfter && (
                   <FadeUp>
-                    <div className="mb-10 flex justify-center border border-stroke bg-ink/30 py-10">
+                    <div className="mb-10 flex justify-center border border-stroke bg-mist/60 py-10">
                       <CashCard className="aspect-[4/3] w-full max-w-[420px]" />
                     </div>
                   </FadeUp>
@@ -214,7 +214,7 @@ export default function CaseStudy({ params }: Params) {
                         alt={image.alt}
                         fill
                         sizes="(min-width: 1200px) 1100px, 100vw"
-                        className={image.width > image.height ? "object-cover" : "object-contain bg-surface"}
+                        className={image.width > image.height ? "object-cover" : "object-contain bg-mist"}
                       />
                     </div>
                   </FadeUp>
@@ -227,7 +227,7 @@ export default function CaseStudy({ params }: Params) {
           {project.writeup && (
             <a
               href={`mailto:${site.email}`}
-              className="mt-4 inline-block text-lg text-cream underline decoration-cream/40 underline-offset-4 transition-opacity duration-300 hover:opacity-60"
+              className="mt-4 inline-block text-lg text-ink underline decoration-ink/40 underline-offset-4 transition-opacity duration-300 hover:opacity-60"
             >
               Get in touch →
             </a>
@@ -244,7 +244,7 @@ export default function CaseStudy({ params }: Params) {
               </span>
             </span>
             <ArrowRight
-              className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-cream"
+              className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-ink"
               aria-hidden="true"
             />
           </Link>

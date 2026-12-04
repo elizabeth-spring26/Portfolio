@@ -5,19 +5,23 @@ import { WorkSection } from "@/components/sections/work";
 import { TestimonialsSection } from "@/components/sections/testimonials";
 import { AboutSection } from "@/components/sections/about";
 import { ContactSection } from "@/components/sections/contact";
+import { LanternThread } from "@/components/scenery/lantern-thread";
 
+/** Hero, proof bar, work, a short about card, testimonials, then contact. */
 export default function Home() {
   return (
     <>
       <Nav intro />
-      <main id="main">
+      <main id="main" className="relative">
         <Hero />
+        {/* Ink ground of the hero eases into rice paper */}
+        <div className="h-20 bg-gradient-to-b from-ink to-paper md:h-28" aria-hidden="true" />
         <ProofBar />
         <WorkSection />
-        {/* Proof of the work sits directly under it. */}
-        <TestimonialsSection />
         <AboutSection />
+        <TestimonialsSection />
         <ContactSection />
+        <LanternThread />
       </main>
     </>
   );

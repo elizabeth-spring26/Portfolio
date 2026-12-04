@@ -20,8 +20,10 @@ to read case studies that prove it.
 ## Architecture
 
 - `/app/page.tsx` — Home. Order: **Hero → Proof bar → Selected work →
-  Testimonials → About → Contact**. Testimonials sit directly under the work on
-  purpose (she asked for them near the top). Do not move them down.
+  About (one compact card) → Testimonials → Contact**. She asked (Dec 2026) for
+  testimonials near the bottom, no long scenery bands before the work, and no
+  "Design themes" / colour palette section or "From the rice fields to the
+  skyline" line anywhere.
 - `/app/work/[slug]/page.tsx` — Case study pages, statically generated from
   `content/projects.ts`
 - `/app/template.tsx` — 300ms route fade + `MotionConfig reducedMotion="user"`.

@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Jost, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { WatercolorDefs } from "@/components/scenery/watercolor";
 
-const instrumentSerif = Instrument_Serif({
+const jost = Jost({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-display",
+  weight: ["300", "400", "500"],
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0c0c",
+  themeColor: "#f2ecdf",
 };
 
 export default function RootLayout({
@@ -47,11 +47,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${jost.variable} ${jetbrainsMono.variable}`}>
       <body>
+        <WatercolorDefs />
         <a
           href="#main"
-          className="skip-link rounded-full bg-cream px-4 py-2 label text-ink focus-visible:outline-none"
+          className="skip-link rounded-full bg-ink px-4 py-2 label text-paper focus-visible:outline-none"
         >
           Skip to content
         </a>

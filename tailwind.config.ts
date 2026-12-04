@@ -10,16 +10,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        mist: "rgb(var(--mist) / <alpha-value>)",
         ink: "rgb(var(--ink) / <alpha-value>)",
-        surface: "rgb(var(--surface) / <alpha-value>)",
-        cream: "rgb(var(--cream) / <alpha-value>)",
-        muted: "rgb(var(--cream) / 0.62)",
-        stroke: "rgb(var(--cream) / 0.12)",
-        accent: "rgb(var(--accent) / <alpha-value>)",
+        paddy: "rgb(var(--paddy) / <alpha-value>)",
+        cobalt: "rgb(var(--cobalt) / <alpha-value>)",
+        lantern: "rgb(var(--lantern) / <alpha-value>)",
+        muted: "rgb(var(--ink) / 0.68)",
+        stroke: "rgb(var(--ink) / 0.14)",
       },
       fontFamily: {
         sans: ['"Helvetica Neue"', "Helvetica", "Arial", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        heading: ["var(--font-heading)", '"Helvetica Neue"', "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {

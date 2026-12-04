@@ -21,19 +21,19 @@ export default function Image({ params }: { params: { slug: string } }) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0c0c0c",
-          color: "#efeee9",
+          background: "#f2ecdf",
+          color: "#1a1c1a",
           padding: "72px 80px",
           fontFamily: "Helvetica, Arial, sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, color: "rgba(239,238,233,0.62)" }}>
+        <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, color: "rgba(26,28,26,0.68)" }}>
           CASE STUDY
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>{title}</div>
           {p?.tldr && (
-            <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "rgba(239,238,233,0.75)", maxWidth: 960 }}>
+            <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "rgba(26,28,26,0.8)", maxWidth: 960 }}>
               {p.tldr}
             </div>
           )}
@@ -42,13 +42,13 @@ export default function Image({ params }: { params: { slug: string } }) {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #efeee9",
+            borderTop: "1px solid #1a1c1a",
             paddingTop: 24,
             fontSize: 26,
           }}
         >
           <span>Elizabeth Tran</span>
-          {p?.status && <span style={{ color: "rgba(239,238,233,0.62)" }}>{p.status}</span>}
+          {p?.status && <span style={{ color: "rgba(26,28,26,0.68)" }}>{p.status}</span>}
         </div>
       </div>
     ),

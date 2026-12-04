@@ -5,11 +5,14 @@ export const site = {
   resume: null as string | null,
 };
 
+/** Her words, verbatim. Hero and About. */
+export const story =
+  "I'm Elizabeth Tran: a people person, AI native, and experimentalist. My parents grew up in Vietnam, I grew up in Connecticut, and now I'm at Babson building with AI, with my eyes on the city.";
+
 export const navLinks = [
-  { label: "Work", href: "/#work" },
-  { label: "Testimonials", href: "/#testimonials" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "work", href: "/#work" },
+  { label: "about", href: "/#about" },
+  { label: "contact", href: "/#contact" },
 ];
 
 export const socialLinks = [

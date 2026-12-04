@@ -22,12 +22,12 @@ export function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex h-[100dvh] min-h-[640px] flex-col overflow-hidden bg-ink"
+      className="relative flex h-[100dvh] min-h-[640px] flex-col overflow-hidden bg-ink text-paper"
     >
       {/* Ground */}
       <div
         className="anim-fade-in absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at 60% 40%, #1c1c1c 0%, #0c0c0c 70%)" }}
+        style={{ background: "radial-gradient(ellipse at 60% 40%, #2a2c29 0%, #1a1c1a 70%)" }}
         aria-hidden="true"
       />
 
@@ -37,7 +37,7 @@ export function Hero() {
         style={d(500)}
         aria-hidden="true"
       >
-        <div className="marquee-track flex w-max whitespace-nowrap text-[15vh] leading-none tracking-tight text-cream sm:text-[26vh]">
+        <div className="marquee-track flex w-max whitespace-nowrap text-[15vh] leading-none tracking-tight text-paper sm:text-[26vh]">
           {[0, 1].map((i) => (
             <span key={i} className="pr-[8vw]">
               Elizabeth Tran
@@ -49,7 +49,7 @@ export function Hero() {
       {/* Portrait: large, centred, feathered into the ground */}
       <div className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-[62vh] -translate-x-1/2 -translate-y-[18vh] sm:h-[75vh] sm:translate-y-0 lg:h-[90vh]">
         <div
-          className="anim-rise-in relative h-full"
+          className="anim-portrait-in relative h-full"
           style={{ aspectRatio: "3 / 4", WebkitMaskImage: FEATHER, maskImage: FEATHER }}
         >
           <Image
@@ -81,12 +81,12 @@ export function Hero() {
           <h1 className="text-xl leading-tight md:text-2xl">
             Diversity Leadership
             <br />
-            <span className="font-display text-3xl italic md:text-4xl">Scholar</span> at Babson
+            <span className="font-heading text-3xl font-light tracking-[0.06em] md:text-4xl">Scholar</span> at Babson
             College
           </h1>
           <a
             href={`mailto:${site.email}`}
-            className="mt-4 inline-block text-sm text-cream underline decoration-cream/40 underline-offset-4 transition-opacity duration-300 hover:opacity-60"
+            className="mt-4 inline-block text-sm text-paper underline decoration-paper/40 underline-offset-4 transition-opacity duration-300 hover:opacity-60"
           >
             Get in touch →
           </a>
@@ -94,8 +94,8 @@ export function Hero() {
 
         <div className="hidden lg:col-start-4 lg:block xl:col-start-3 xl:flex xl:pl-8">
           <div className="anim-fade-up xl:w-[min(300px,calc(100%-2rem))]" style={d(1500)}>
-            <p className="label mb-2 text-muted">Recently</p>
-            <ul className="space-y-0.5 text-sm text-cream/90">
+            <p className="label mb-2 text-paper/60">Recently</p>
+            <ul className="space-y-0.5 text-sm text-paper/90">
               {recently.map((r) => (
                 <li key={r}>{r}</li>
               ))}
@@ -105,18 +105,18 @@ export function Hero() {
       </div>
 
       {/* Cream rule */}
-      <div className="anim-line relative z-30 mx-6 h-px bg-cream sm:mx-10" aria-hidden="true" />
+      <div className="anim-line relative z-30 mx-6 h-px bg-paper sm:mx-10" aria-hidden="true" />
 
       {/* Footer strip */}
       <div className="relative z-30 flex items-end justify-between gap-6 px-6 pb-5 pt-5 text-xs sm:px-10 sm:pb-8 sm:text-sm">
         <a
           href="#work"
-          className="anim-fade-up text-cream/80 transition-colors duration-300 hover:text-cream"
+          className="anim-fade-up text-paper/80 transition-colors duration-300 hover:text-paper"
           style={d(1500)}
         >
           See my work ↓
         </a>
-        <p className="anim-fade-up text-right text-cream/70" style={d(1600)}>
+        <p className="anim-fade-up text-right text-paper/70" style={d(1600)}>
           Babson College &rsquo;28
           <br />
           Business · Applied AI
