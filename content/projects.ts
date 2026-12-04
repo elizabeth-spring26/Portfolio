@@ -50,7 +50,7 @@ export type Project = {
   mapTags: string[];
   /** Key into content/media.ts. A null entry shows a painted placeholder. */
   media: MediaKey;
-  /** The one larger block on the map, joined to the city by the lantern thread. */
+  /** Same size as every block; only shows the logos over the village scene and anchors the lantern thread. */
   featured?: boolean;
   /** Kept in the data but not shown anywhere (no block, no page) until she adds it back. */
   hidden?: boolean;

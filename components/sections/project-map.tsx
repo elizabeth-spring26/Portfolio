@@ -12,14 +12,11 @@ import { Lantern, type MotifName } from "@/components/scenery/motifs";
 import { FlatScene, vietnamLayers } from "@/components/scenery/scenes";
 import { cn } from "@/lib/utils";
 
-/** Staggered placement on the 12-column map (lg and up). */
-const PLACE = [
-  "lg:col-span-7",
-  "lg:col-span-5 lg:mt-28",
-  "lg:col-span-4",
-  "lg:col-span-4 lg:mt-20",
-  "lg:col-span-4 lg:mt-8",
-];
+/**
+ * Equal blocks on a three-column map (lg and up). Each column sits a little
+ * lower than the last, so the dotted path waves across the page.
+ */
+const STAGGER = ["", "lg:mt-16", "lg:mt-32"];
 
 /** Motif for blocks still waiting on a picture. */
 const PLACEHOLDER_MOTIF: Record<string, MotifName> = {
@@ -55,8 +52,8 @@ function Visual({ project }: { project: Project }) {
       </div>
     );
   if (m?.video)
-    // Whole frame, uncropped: the block takes the clip's own shape.
-    return <VideoTile src={m.video} poster={m.src} label={m.alt} className={cn(frame, "object-contain")} />;
+    // Whole frame, uncropped, letterboxed inside the same block shape as the rest.
+    return <VideoTile src={m.video} poster={m.src} label={m.alt} className={cn(frame, "bg-ink object-contain")} />;
   if (m)
     return (
       <Image
@@ -74,18 +71,14 @@ function Visual({ project }: { project: Project }) {
 function Block({ project, index }: { project: Project; index: number }) {
   const linked = hasCaseStudy(project);
   const { title, role, stat, mapTags, featured } = project;
-  const m = media[project.media] as Media | null;
-  const tall = !!m?.video;
 
   return (
-    <article className={cn("group relative", PLACE[index], featured && "sm:col-span-2")}>
+    <article className={cn("group relative", STAGGER[index % 3])}>
       <div
         data-stop
         className={cn(
-          "relative overflow-hidden bg-mist transition-transform duration-500 ease-out group-hover:-translate-y-1",
-          featured ? "aspect-[16/10]" : !tall && "aspect-[4/3]"
+          "relative aspect-[4/3] overflow-hidden bg-mist transition-transform duration-500 ease-out group-hover:-translate-y-1"
         )}
-        style={tall && m ? { aspectRatio: `${m.width} / ${m.height}` } : undefined}
       >
         <Visual project={project} />
         {featured && (
@@ -100,7 +93,7 @@ function Block({ project, index }: { project: Project; index: number }) {
           <span className="sr-only">Stop {index + 1}</span>
         </span>
         <div className="min-w-0">
-          <h3 className={cn("font-heading font-normal leading-snug tracking-[0.02em]", featured ? "text-2xl md:text-3xl" : "text-xl")}>
+          <h3 className="font-heading text-xl font-normal leading-snug tracking-[0.02em]">
             {linked ? (
               <Link
                 href={`/work/${project.slug}`}
@@ -121,7 +114,7 @@ function Block({ project, index }: { project: Project; index: number }) {
               </span>
             )}
           </h3>
-          <p className={cn("mt-1.5 text-ink/80", featured ? "text-base md:text-lg" : "text-sm")}>{stat}</p>
+          <p className="mt-1.5 text-sm text-ink/80">{stat}</p>
           <p className="label mt-2.5 text-cobalt">{mapTags.join(" · ")}</p>
         </div>
       </div>
@@ -210,7 +203,7 @@ export function ProjectMap() {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} className="relative">
-      <div className="relative grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-16">
+      <div className="relative grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
         {projects.map((p, i) => (
           <Block key={p.slug} project={p} index={i} />
         ))}
