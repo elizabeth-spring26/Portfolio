@@ -16,7 +16,7 @@ export function ContactSection() {
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-paper to-transparent" aria-hidden="true" />
 
       <div className="shell relative z-10 pt-24 md:pt-32">
-        <Eyebrow label="The next chapter" className="text-ink/75" />
+        <Eyebrow label="The city · The next chapter" className="text-ink/75" />
         <h2 className="mt-5 text-4xl uppercase tracking-[0.12em] md:text-6xl">
           <Emph text="Let's build something" word="build" />
         </h2>

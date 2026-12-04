@@ -13,10 +13,18 @@ import { FlatScene, vietnamLayers } from "@/components/scenery/scenes";
 import { cn } from "@/lib/utils";
 
 /**
- * Equal blocks on a three-column map (lg and up). Each column sits a little
- * lower than the last, so the dotted path waves across the page.
+ * Each block is cropped to suit its picture and placed by hand on a 12-column
+ * map (lg and up), so the path wanders instead of marching in a grid.
+ * Unlisted projects fall back to a plain 4:3 block.
  */
-const STAGGER = ["", "lg:mt-16", "lg:mt-32"];
+const LAYOUT: Record<string, { place: string; aspect: string }> = {
+  "reconnecting-through-voice": { place: "lg:col-span-6 lg:col-start-1", aspect: "aspect-[4/3]" },
+  "daily-cash-agent": { place: "lg:col-span-4 lg:col-start-8 lg:mt-28", aspect: "aspect-[4/5]" },
+  "babson-ai-hackathon": { place: "lg:col-span-5 lg:col-start-2 lg:-mt-6", aspect: "aspect-[3/2]" },
+  "small-business-ai-bootcamp": { place: "lg:col-span-5 lg:col-start-8 lg:mt-36", aspect: "aspect-[3/2]" },
+  "squishy-shop": { place: "lg:col-span-3 lg:col-start-4 lg:-mt-10", aspect: "aspect-[9/16] max-w-[320px] sm:max-w-none" },
+};
+const FALLBACK = { place: "lg:col-span-4", aspect: "aspect-[4/3]" };
 
 /** Motif for blocks still waiting on a picture. */
 const PLACEHOLDER_MOTIF: Record<string, MotifName> = {
@@ -52,8 +60,8 @@ function Visual({ project }: { project: Project }) {
       </div>
     );
   if (m?.video)
-    // Whole frame, uncropped, letterboxed inside the same block shape as the rest.
-    return <VideoTile src={m.video} poster={m.src} label={m.alt} className={cn(frame, "bg-ink object-contain")} />;
+    // The block takes the clip's own tall shape, so the whole frame fills it.
+    return <VideoTile src={m.video} poster={m.src} label={m.alt} position={m.position} className={cn(frame, "object-cover")} />;
   if (m)
     return (
       <Image
@@ -71,13 +79,15 @@ function Visual({ project }: { project: Project }) {
 function Block({ project, index }: { project: Project; index: number }) {
   const linked = hasCaseStudy(project);
   const { title, role, stat, mapTags, featured } = project;
+  const layout = LAYOUT[project.slug] ?? FALLBACK;
 
   return (
-    <article className={cn("group relative", STAGGER[index % 3])}>
+    <article className={cn("group relative", layout.place)}>
       <div
         data-stop
         className={cn(
-          "relative aspect-[4/3] overflow-hidden bg-mist transition-transform duration-500 ease-out group-hover:-translate-y-1"
+          "relative overflow-hidden bg-mist shadow-[0_22px_45px_-28px_rgba(26,28,26,0.55)] transition-transform duration-500 ease-out group-hover:-translate-y-1",
+          layout.aspect
         )}
       >
         <Visual project={project} />
@@ -86,7 +96,7 @@ function Block({ project, index }: { project: Project; index: number }) {
         )}
       </div>
 
-      <div className="mt-4 flex items-start gap-3">
+      <div className="mt-3 flex items-start gap-3 rounded-[4px] bg-paper/85 p-3 backdrop-blur-sm">
         {/* Stop marker: a lantern that glows on hover/focus */}
         <span className="relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stroke bg-paper">
           <Lantern className="h-6 w-auto" />
@@ -203,7 +213,7 @@ export function ProjectMap() {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} className="relative">
-      <div className="relative grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
+      <div className="relative grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-16">
         {projects.map((p, i) => (
           <Block key={p.slug} project={p} index={i} />
         ))}
