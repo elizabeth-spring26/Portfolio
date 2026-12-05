@@ -97,8 +97,6 @@ const allProjects: Project[] = [
   {
     // The firm may be named. Never name any individual person in this entry.
     slug: "law-firm-intake",
-    // Hidden until she says it's finished. Delete this line to bring it back.
-    hidden: true,
     role: "Client project",
     stat: "15–20 weekly inquiries for a three-attorney firm",
     mapTags: ["Process mapping", "Claude API", "Client project"],
@@ -261,8 +259,12 @@ const allProjects: Project[] = [
 /** Everything shown on the site, in map order. */
 export const projects = allProjects.filter((p) => !p.hidden);
 
-/** Projects with enough real content for a case study page. */
-export const caseStudies = projects.filter((p) => p.writeup || p.lines.length > 0);
+/**
+ * Every project on the map has a page, so every card links. Pages show only
+ * what exists: projects without lines or a writeup get their card's role,
+ * line, tags and picture, nothing more.
+ */
+export const caseStudies = projects;
 
 export function hasCaseStudy(p: Project) {
   return caseStudies.includes(p);

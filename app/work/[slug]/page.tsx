@@ -8,6 +8,8 @@ import { ContactSection } from "@/components/sections/contact";
 import { Emph, StatusPill } from "@/components/ui/editorial";
 import { FadeUp } from "@/components/ui/fade-up";
 import { CashCard } from "@/components/ui/cash-card";
+import { VideoTile } from "@/components/ui/video-tile";
+import { media, type Media } from "@/content/media";
 import { caseStudies, getProject, type Project, type Writeup } from "@/content/projects";
 import { site } from "@/content/site";
 
@@ -22,12 +24,13 @@ export function generateMetadata({ params }: Params): Metadata {
   if (!p) return {};
   const title = p.metaTitle ?? `${p.title} — Elizabeth Tran`;
   const url = `/work/${p.slug}`;
+  const description = p.tldr ?? p.stat;
   return {
     title,
-    description: p.tldr,
+    description,
     alternates: { canonical: url },
-    openGraph: { title, description: p.tldr, url, type: "article", siteName: "Elizabeth Tran" },
-    twitter: { card: "summary_large_image", title, description: p.tldr },
+    openGraph: { title, description, url, type: "article", siteName: "Elizabeth Tran" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -153,6 +156,7 @@ export default function CaseStudy({ params }: Params) {
   const next = caseStudies[(i + 1) % caseStudies.length];
   const sections = sectionsFor(project);
   const { image, visual } = project;
+  const cardMedia = media[project.media] as Media | null;
   // The image sits after the problem, before the decisions.
   const imageAfter = Math.min(1, sections.length - 1);
 
@@ -169,16 +173,50 @@ export default function CaseStudy({ params }: Params) {
           </Link>
 
           <header className="mt-10 max-w-4xl">
-            {project.meta && <p className="label mb-5 text-muted">{project.meta}</p>}
+            {(project.meta ?? project.role) && (
+              <p className="label mb-5 text-muted">{project.meta ?? project.role}</p>
+            )}
             <h1 className="text-5xl leading-[1.02] tracking-tight md:text-7xl">
               <Emph text={project.title} word={project.italic} />
             </h1>
-            {project.tldr && <p className="mt-6 max-w-2xl text-lg text-ink/85">{project.tldr}</p>}
+            <p className="mt-6 max-w-2xl text-lg text-ink/85">{project.tldr ?? project.stat}</p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               {project.status && <StatusPill status={project.status} />}
-              <span className="label text-muted">{project.tags.join(" · ")}</span>
+              <span className="label text-muted">
+                {(project.tags.length ? project.tags : project.mapTags).join(" · ")}
+              </span>
             </div>
           </header>
+
+          {/* No write-up yet: the card's picture, large. Nothing else is added. */}
+          {!project.writeup && sections.length === 0 && cardMedia && (
+            <FadeUp>
+              {cardMedia.video ? (
+                <div className="mx-auto mt-14 aspect-[9/16] w-full max-w-[360px] overflow-hidden border border-stroke bg-mist md:mt-20">
+                  <VideoTile
+                    src={cardMedia.video}
+                    poster={cardMedia.src}
+                    label={cardMedia.alt}
+                    position={cardMedia.position}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div
+                  className="relative mt-14 w-full overflow-hidden border border-stroke bg-white md:mt-20"
+                  style={{ aspectRatio: `${cardMedia.width} / ${cardMedia.height}` }}
+                >
+                  <Image
+                    src={cardMedia.src}
+                    alt={cardMedia.alt}
+                    fill
+                    sizes="(min-width: 1200px) 1100px, 100vw"
+                    className={cardMedia.fit === "contain" ? "object-contain p-6" : "object-cover"}
+                  />
+                </div>
+              )}
+            </FadeUp>
+          )}
 
           {project.writeup ? (
             <WriteupBody writeup={project.writeup} />

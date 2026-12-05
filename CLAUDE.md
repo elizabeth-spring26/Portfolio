@@ -37,8 +37,10 @@ to read case studies that prove it.
   portrait, masked to a hand-traced outline (`OUTLINE`), sits above the name.
 - `/components/nav.tsx` — Fixed `mix-blend-difference` nav + mobile drawer
 - `/components/sections/` — `proof`, `journey`, `work`, `testimonials`, `about`, `contact`
-- `/public/journey/` — Four Higgsfield watercolor chapters (Vietnam, Connecticut → Babson,
-  Building with AI, The city). `journey.tsx` is a flip-book between the proof bar
+- `/public/journey/` — Higgsfield watercolors (Vietnam, Connecticut, Babson, Building,
+  The city). The book tells her story in her words: parents grew up in Vietnam after
+  the war and immigrated to Connecticut; she wanted Boston/New York and more
+  builders; Babson; "Now I'm building"; "Next, I want to be in the city. Which one?" `journey.tsx` is a flip-book between the proof bar
   and Selected work, with no heading or section number of its own (painting left
   page, chapter right page; she asked for this, Dec 2026); `city.webp`
   is the contact backdrop, and the lantern thread ends on its painted lantern
@@ -122,7 +124,9 @@ to read case studies that prove it.
   attendance numbers, or case study sections. Empty is better than made up.
   Projects pending her details (add them only with real content): Roots AI,
   Moonshot, the Lexi healthcare research. The law firm project is live at `/work/law-firm-intake` with her
-  exact copy (`writeup` in `projects.ts`). The firm is named **Greene and Hafer**
+  exact copy (`writeup` in `projects.ts`); she has shared that link, so it must keep
+  working. **Every map card links to its page** (Dec 2026); projects without a writeup
+  show only their card's role, line, tags and picture. The firm is named **Greene and Hafer**
   (Boston, MA), as she asked (Nov 2026); never name any individual person there,
   and screenshots must use fake sample data only. No "Screenshot to come"
   placeholders: she finds them unprofessional, so screenshots without a `src` are

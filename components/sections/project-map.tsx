@@ -19,10 +19,11 @@ import { cn } from "@/lib/utils";
  */
 const LAYOUT: Record<string, { place: string; aspect: string }> = {
   "reconnecting-through-voice": { place: "lg:col-span-6 lg:col-start-1", aspect: "aspect-[4/3]" },
-  "daily-cash-agent": { place: "lg:col-span-4 lg:col-start-8 lg:mt-28", aspect: "aspect-[4/5]" },
-  "babson-ai-hackathon": { place: "lg:col-span-5 lg:col-start-2 lg:-mt-6", aspect: "aspect-[3/2]" },
-  "small-business-ai-bootcamp": { place: "lg:col-span-5 lg:col-start-8 lg:mt-36", aspect: "aspect-[3/2]" },
-  "squishy-shop": { place: "lg:col-span-3 lg:col-start-4 lg:-mt-10", aspect: "aspect-[9/16] max-w-[320px] sm:max-w-none" },
+  "law-firm-intake": { place: "lg:col-span-4 lg:col-start-8 lg:mt-14", aspect: "aspect-[4/3]" },
+  "daily-cash-agent": { place: "lg:col-span-4 lg:col-start-2 lg:mt-0", aspect: "aspect-[4/5]" },
+  "babson-ai-hackathon": { place: "lg:col-span-5 lg:col-start-7 lg:mt-10", aspect: "aspect-[3/2]" },
+  "small-business-ai-bootcamp": { place: "lg:col-span-5 lg:col-start-1 lg:-mt-4", aspect: "aspect-[3/2]" },
+  "squishy-shop": { place: "lg:col-span-3 lg:col-start-8 lg:mt-4", aspect: "aspect-[9/16] max-w-[320px] sm:max-w-none" },
 };
 const FALLBACK = { place: "lg:col-span-4", aspect: "aspect-[4/3]" };
 
@@ -96,7 +97,7 @@ function Block({ project, index }: { project: Project; index: number }) {
         )}
       </div>
 
-      <div className="mt-3 flex items-start gap-3 rounded-[4px] bg-paper/85 p-3 backdrop-blur-sm">
+      <div className="mt-3 flex items-start gap-3 rounded-[4px] bg-paper/85 p-3">
         {/* Stop marker: a lantern that glows on hover/focus */}
         <span className="relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stroke bg-paper">
           <Lantern className="h-6 w-auto" />
@@ -213,7 +214,7 @@ export function ProjectMap() {
   const ref = useRef<HTMLDivElement>(null);
   return (
     <div ref={ref} className="relative">
-      <div className="relative grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-16">
+      <div className="relative grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10">
         {projects.map((p, i) => (
           <Block key={p.slug} project={p} index={i} />
         ))}
