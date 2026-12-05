@@ -34,7 +34,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       kind: "picture",
       src: "/journey/connecticut.webp",
       alt: "Watercolor of white clapboard houses and sailboats on the Connecticut shore",
-      caption: "They live in Connecticut, where I grew up.",
+      caption: "They settled in Connecticut, where I grew up.",
     },
     right: {
       kind: "picture",
