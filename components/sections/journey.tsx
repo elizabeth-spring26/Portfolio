@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  */
 type Page =
   | { kind: "picture"; src: string; alt: string; caption?: string }
-  | { kind: "story"; chapter: string; text: string; aside?: string; question?: string };
+  | { kind: "story"; chapter: string; text: string; aside?: string; question?: string; reveal?: boolean };
 
 const spreads: { label: string; left: Page; right: Page }[] = [
   {
@@ -25,7 +25,8 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       src: "/journey/vietnam.webp",
       alt: "Watercolor of rice paddies and a village below misty mountains in Vietnam",
     },
-    right: { kind: "story", chapter: "Vietnam", text: "My parents grew up in Vietnam after the war." },
+    // Not shown outright: the line appears on hover, focus or a first tap.
+    right: { kind: "story", chapter: "Vietnam", text: "My parents grew up in Vietnam after the war.", reveal: true },
   },
   {
     label: "Connecticut and Babson",
@@ -33,14 +34,14 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       kind: "picture",
       src: "/journey/connecticut.webp",
       alt: "Watercolor of white clapboard houses and sailboats on the Connecticut shore",
-      caption:
-        "They immigrated to Connecticut, where I grew up. I always wanted to explore cities like Boston and New York, to be around more builders.",
+      caption: "They immigrated to Connecticut, where I grew up.",
     },
     right: {
       kind: "picture",
       src: "/journey/babson.webp",
       alt: "Watercolor of a red-brick New England campus with a white steeple in autumn",
-      caption: "Now I'm at Babson, studying Business and Applied AI.",
+      caption:
+        "I always wanted to explore cities to be around more builders, which is why I came to Babson, near Boston. I'm studying Business and Applied AI.",
     },
   },
   {
@@ -94,7 +95,8 @@ const pictures = spreads
   .flatMap((s) => [s.left, s.right])
   .filter((p): p is PicturePage => p.kind === "picture");
 
-function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
+function PageView({ page, side, revealed = true }: { page: Page; side: "left" | "right"; revealed?: boolean }) {
+  const hidden = page.kind === "story" && page.reveal && !revealed;
   return (
     <div className="absolute inset-0 flex flex-col bg-paper">
       {/* Shade toward the spine */}
@@ -110,7 +112,7 @@ function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
             <Painting key={page.src} page={page} />
           </div>
           {page.caption && (
-            <p className="px-1 pb-0.5 pt-2.5 font-heading text-[13px] italic leading-snug text-ink/85 sm:pt-3 sm:text-base">
+            <p className="px-1 pb-0.5 pt-2.5 font-heading text-[13px] leading-snug text-ink/85 sm:pt-3 sm:text-base">
               {page.caption}
             </p>
           )}
@@ -118,7 +120,23 @@ function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
       ) : (
         <div className="flex h-full flex-col justify-center px-5 py-4 sm:px-9">
           <p className="label text-ink/50">{page.chapter}</p>
-          <p className="mt-2 font-heading text-lg leading-snug sm:mt-3 sm:text-[1.7rem]">{page.text}</p>
+          <p
+            className={cn(
+              "mt-2 font-heading text-lg leading-snug transition-opacity duration-500 sm:mt-3 sm:text-[1.7rem]",
+              hidden && "opacity-0"
+            )}
+          >
+            {page.text}
+          </p>
+          {page.reveal && (
+            <p
+              className={cn("label mt-3 text-ink/40 transition-opacity duration-300", !hidden && "opacity-0")}
+              aria-hidden="true"
+            >
+              <span className="[@media(hover:none)]:hidden">Hover to read</span>
+              <span className="hidden [@media(hover:none)]:inline">Tap to read</span>
+            </p>
+          )}
           {page.aside && <p className="mt-2 text-xs leading-relaxed text-ink/75 sm:mt-3 sm:text-sm">{page.aside}</p>}
           {page.question && (
             <p className="mt-3 font-heading text-lg italic leading-snug text-cobalt sm:mt-4 sm:text-[1.7rem]">{page.question}</p>
@@ -135,6 +153,7 @@ export function JourneySection() {
   const reduce = useReducedMotion();
   const [at, setAt] = useState(0);
   const [turn, setTurn] = useState<Turn | null>(null);
+  const [revealed, setRevealed] = useState(false);
   const touchX = useRef<number | null>(null);
 
   const go = (to: number) => {
@@ -188,12 +207,16 @@ export function JourneySection() {
             </button>
             <button
               type="button"
-              onClick={() => go(at + 1)}
+              onClick={() => {
+                if (spreads[at].right.kind === "story" && spreads[at].right.reveal && !revealed) return setRevealed(true);
+                go(at + 1);
+              }}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setRevealed(true)}
               disabled={at === LAST}
               aria-label="Next page"
               className="relative overflow-hidden rounded-r-[4px] text-left disabled:cursor-default"
             >
-              <PageView page={under.right} side="right" />
+              <PageView page={under.right} side="right" revealed={revealed} />
             </button>
 
             {/* The spine */}
@@ -214,7 +237,7 @@ export function JourneySection() {
               >
                 <div className={cn(face, turn.dir === 1 ? "rounded-r-[4px]" : "rounded-l-[4px]")}>
                   {turn.dir === 1 ? (
-                    <PageView page={spreads[at].right} side="right" />
+                    <PageView page={spreads[at].right} side="right" revealed={revealed} />
                   ) : (
                     <PageView page={spreads[at].left} side="left" />
                   )}
