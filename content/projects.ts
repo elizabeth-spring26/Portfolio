@@ -87,7 +87,7 @@ const allProjects: Project[] = [
     title: "Reconnecting Through Voice",
     italic: "Voice",
     role: "Founder & Researcher",
-    stat: "AI voice restoration research in Vietnam, supported by ElevenLabs.",
+    stat: "AI voice restoration research in Vietnam, supported by ElevenLabs and the Babson Social Innovation Fund",
     mapTags: ["AI", "Social Impact", "Voice"],
     media: "reconnecting-through-voice",
     featured: true,
