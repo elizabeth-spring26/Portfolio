@@ -108,9 +108,9 @@ to read case studies that prove it.
   $11,264.60) and a visible "Sample data" tag. The real redacted screenshot
   appears only as the testimonial thumbnail and lightbox.
 - Greene and Hafer uses `<IntakeCard />` (`components/ui/intake-card.tsx`): a
-  recreated Part 1 of the intake form with the firm's logo
-  (`public/projects/greene-hafer-logo.png`, which she supplied), sample answers
-  and a "Sample data" tag. Never put a real inquiry or person in it.
+  recreated Part 2 of the intake form showing an answer and the **AI follow-up**
+  question, with sample answers and a "Sample data" tag. **No client name or logo
+  on the card** (she asked, Dec 2026). Never put a real inquiry or person in it.
 
 ## Testimonials
 

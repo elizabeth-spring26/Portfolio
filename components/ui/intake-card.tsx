@@ -1,71 +1,50 @@
-import Image from "next/image";
-
 /**
- * A recreated Part 1 of the Greene and Hafer intake form, built in HTML with
- * the firm's logo. Every selection is sample data and is labelled as such:
- * never show a real client, inquiry, name, email or phone number here.
- * The questions follow the writeup: employee or employer first, then one or
- * more issues.
+ * A recreated Part 2 of the law firm intake form, built in HTML: the person's
+ * answer, then the AI follow-up question that asks for what the attorneys
+ * need. Unbranded on purpose (she asked for no client name on the card).
+ * Every answer is sample data and is labelled as such: never show a real
+ * client, inquiry, name, email or phone number here.
  */
-const issues = [
-  { label: "Unpaid wages", on: true },
-  { label: "Wrongful termination", on: true },
-  { label: "Discrimination", on: false },
-];
+const chosen = ["Employee", "Unpaid wages", "Wrongful termination"];
 
 export function IntakeCard({ className }: { className?: string }) {
   return (
     <figure
       className={`relative flex flex-col items-center justify-center overflow-hidden bg-[#e9e6dd] p-[5%] ${className ?? ""}`}
-      aria-label="Example of the Greene and Hafer intake form with sample answers"
+      aria-label="Example of the intake form's AI follow-up question, with sample answers"
     >
       <div className="w-full max-w-[340px] rounded-[6px] bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-22px_rgba(26,28,26,0.55)]">
-        <div className="flex items-start justify-between gap-3">
-          <Image
-            src="/projects/greene-hafer-logo.png"
-            alt="Greene & Hafer, Employment Law"
-            width={252}
-            height={84}
-            className="h-auto w-[42%]"
-          />
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/50">Part 2 of 2 · Details</p>
           <span className="label rounded-full border border-ink/20 px-2 py-0.5 text-[8px] text-ink/55">Sample data</span>
         </div>
 
-        <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/50">Part 1 of 2 · Inquiry</p>
-
-        <p className="mt-2 text-[12px] font-medium">Are you an employee or an employer?</p>
-        <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-[11px]">
-          <span className="flex items-center gap-1.5 rounded-[4px] border border-[#1f4fa3] bg-[#1f4fa3]/[0.06] px-2 py-1">
-            <span className="h-2.5 w-2.5 rounded-full border-[3px] border-[#1f4fa3]" aria-hidden="true" />
-            Employee
-          </span>
-          <span className="flex items-center gap-1.5 rounded-[4px] border border-ink/15 px-2 py-1 text-ink/60">
-            <span className="h-2.5 w-2.5 rounded-full border border-ink/30" aria-hidden="true" />
-            Employer
-          </span>
-        </div>
-
-        <p className="mt-2.5 text-[12px] font-medium">
-          What is this about? <span className="font-normal text-ink/50">Choose all that apply</span>
-        </p>
-        <ul className="mt-1.5 flex flex-wrap gap-1.5 text-[11px]">
-          {issues.map((i) => (
-            <li
-              key={i.label}
-              className={
-                i.on
-                  ? "flex items-center gap-1 rounded-full border border-[#1f4fa3] bg-[#1f4fa3]/[0.06] px-2.5 py-0.5"
-                  : "rounded-full border border-ink/15 px-2.5 py-0.5 text-ink/60"
-              }
-            >
-              {i.on && <span aria-hidden="true">✓</span>}
-              {i.label}
+        {/* What they picked in Part 1 */}
+        <ul className="mt-2 flex flex-wrap gap-1 text-[10px]">
+          {chosen.map((c) => (
+            <li key={c} className="rounded-full bg-ink/[0.06] px-2 py-0.5 text-ink/70">
+              {c}
             </li>
           ))}
         </ul>
 
-        <div className="mt-3 flex justify-end">
-          <span className="rounded-[4px] bg-[#1f4fa3] px-3 py-1.5 text-[11px] text-white">Continue to Part 2 →</span>
+        <p className="mt-2.5 text-[12px] font-medium">What happened?</p>
+        <p className="mt-1 rounded-[4px] border border-ink/15 px-2 py-1.5 text-[11px] leading-snug text-ink/80">
+          My last two paychecks were short, and I was let go a week after I asked HR about it.
+        </p>
+
+        {/* The AI follow-up, shaped by the answers above */}
+        <div className="mt-2.5 rounded-[4px] border border-[#1f4fa3]/30 bg-[#1f4fa3]/[0.06] px-2.5 py-2">
+          <p className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#1f4fa3]">
+            <span aria-hidden="true">✦</span> AI follow-up
+          </p>
+          <p className="mt-1 text-[11px] leading-snug">
+            About when were those paychecks, and do you have pay stubs or emails with HR that show it?
+          </p>
+          <p className="mt-1.5 flex items-center gap-1 text-[11px] text-ink/40">
+            Type your answer
+            <span className="inline-block h-3 w-px animate-pulse bg-ink/50" aria-hidden="true" />
+          </p>
         </div>
       </div>
     </figure>
