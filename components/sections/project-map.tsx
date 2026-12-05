@@ -6,6 +6,7 @@ import Link from "next/link";
 import { projects, hasCaseStudy, type Project } from "@/content/projects";
 import { media, type Media } from "@/content/media";
 import { CashCard } from "@/components/ui/cash-card";
+import { IntakeCard } from "@/components/ui/intake-card";
 import { Placeholder } from "@/components/ui/placeholder";
 import { VideoTile } from "@/components/ui/video-tile";
 import { Lantern, type MotifName } from "@/components/scenery/motifs";
@@ -19,7 +20,7 @@ import { cn } from "@/lib/utils";
  */
 const LAYOUT: Record<string, { place: string; aspect: string }> = {
   "reconnecting-through-voice": { place: "lg:col-span-6 lg:col-start-1", aspect: "aspect-[4/3]" },
-  "law-firm-intake": { place: "lg:col-span-4 lg:col-start-8 lg:mt-14", aspect: "aspect-[4/3]" },
+  "law-firm-intake": { place: "lg:col-span-4 lg:col-start-8 lg:mt-14", aspect: "aspect-[5/4]" },
   "daily-cash-agent": { place: "lg:col-span-4 lg:col-start-2 lg:mt-0", aspect: "aspect-[4/5]" },
   "babson-ai-hackathon": { place: "lg:col-span-5 lg:col-start-7 lg:mt-10", aspect: "aspect-[3/2]" },
   "small-business-ai-bootcamp": { place: "lg:col-span-5 lg:col-start-1 lg:-mt-4", aspect: "aspect-[3/2]" },
@@ -29,7 +30,6 @@ const FALLBACK = { place: "lg:col-span-4", aspect: "aspect-[4/3]" };
 
 /** Motif for blocks still waiting on a picture. */
 const PLACEHOLDER_MOTIF: Record<string, MotifName> = {
-  "law-firm-intake": "lantern",
   "small-business-ai-bootcamp": "rice",
 };
 
@@ -58,6 +58,12 @@ function Visual({ project }: { project: Project }) {
     return (
       <div className={frame}>
         <CashCard className="h-full w-full border-0" />
+      </div>
+    );
+  if (project.visual === "intake-card")
+    return (
+      <div className={frame}>
+        <IntakeCard className="h-full w-full" />
       </div>
     );
   if (m?.video)

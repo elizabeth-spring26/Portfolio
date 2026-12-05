@@ -107,6 +107,10 @@ to read case studies that prove it.
   Telegram message with clearly fake numbers ($12,480.00 / $1,215.40 /
   $11,264.60) and a visible "Sample data" tag. The real redacted screenshot
   appears only as the testimonial thumbnail and lightbox.
+- Greene and Hafer uses `<IntakeCard />` (`components/ui/intake-card.tsx`): a
+  recreated Part 1 of the intake form with the firm's logo
+  (`public/projects/greene-hafer-logo.png`, which she supplied), sample answers
+  and a "Sample data" tag. Never put a real inquiry or person in it.
 
 ## Testimonials
 

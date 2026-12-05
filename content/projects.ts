@@ -71,7 +71,7 @@ export type Project = {
   writeup?: Writeup;
   image?: ProjectImage | Media;
   /** A built-in HTML visual used instead of a photo. */
-  visual?: "cash-card";
+  visual?: "cash-card" | "intake-card";
   /** Case study sections beyond the lines above. Leave empty until written. */
   caseStudy?: Partial<
     Record<
@@ -101,6 +101,7 @@ const allProjects: Project[] = [
     stat: "15–20 weekly inquiries for a three-attorney firm",
     mapTags: ["Process mapping", "Claude API", "Client project"],
     media: "law-firm-intake",
+    visual: "intake-card",
     title: "AI Intake Tool for Greene and Hafer",
     italic: "Intake",
     tags: ["Process mapping", "Claude API", "Client project"],
