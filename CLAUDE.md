@@ -76,7 +76,7 @@ to read case studies that prove it.
 
 ## Hero
 
-- One `h-[100dvh]` composition. The scrolling name reads **"Elizabeth Tran"**
+- One `h-[86dvh]` composition (shortened Dec 2026 so the numbers sit higher). The scrolling name reads **"Elizabeth Tran"**
   (no em dash; she dislikes it) and passes behind a **large, centred portrait
   feathered into the black** with a radial `mask-image` (she prefers this
   immersed look over a framed photo). Meta grid, rule, and footer strip sit at
@@ -88,7 +88,7 @@ to read case studies that prove it.
   to drop "Builder" and "marketer") + "Get in touch →" mailto under it, then
   Recently (Recently only at `lg`). She deleted the credentials line and the
   What I do block (Nov 2026); don't bring them back. Toolkit was removed too.
-  From `xl` the row is **framed on the photo**: a `1fr / 54vh / 1fr` grid whose
+  From `xl` the row is **framed on the photo**: a `1fr / 47vh / 1fr` grid whose
   middle track is the visible width of the feathered portrait.
   On phones the portrait is shorter and lifted (`h-[62vh] -translate-y-[18vh]`)
   and the bottom fade is taller, so her face stays clear of the text.
