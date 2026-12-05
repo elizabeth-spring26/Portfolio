@@ -107,7 +107,7 @@ to read case studies that prove it.
   Telegram message with clearly fake numbers ($12,480.00 / $1,215.40 /
   $11,264.60) and a visible "Sample data" tag. The real redacted screenshot
   appears only as the testimonial thumbnail and lightbox.
-- Greene and Hafer uses `<IntakeCard />` (`components/ui/intake-card.tsx`): a
+- The law firm project uses `<IntakeCard />` (`components/ui/intake-card.tsx`): a
   recreated Part 2 of the intake form showing an answer and the **AI follow-up**
   question, with sample answers and a "Sample data" tag. **No client name or logo
   on the card** (she asked, Dec 2026). Never put a real inquiry or person in it.
@@ -130,8 +130,8 @@ to read case studies that prove it.
   Moonshot, the Lexi healthcare research. The law firm project is live at `/work/law-firm-intake` with her
   exact copy (`writeup` in `projects.ts`); she has shared that link, so it must keep
   working. **Every map card links to its page** (Dec 2026); projects without a writeup
-  show only their card's role, line, tags and picture. The firm is named **Greene and Hafer**
-  (Boston, MA), as she asked (Nov 2026); never name any individual person there,
+  show only their card's role, line, tags and picture. **Never name the firm**: say "a three-attorney law firm" (she
+  asked, Dec 2026, replacing the earlier firm name); never name any individual person there,
   and screenshots must use fake sample data only. No "Screenshot to come"
   placeholders: she finds them unprofessional, so screenshots without a `src` are
   hidden until she supplies real ones.

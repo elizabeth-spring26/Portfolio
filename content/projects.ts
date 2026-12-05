@@ -95,14 +95,14 @@ const allProjects: Project[] = [
     lines: [],
   },
   {
-    // The firm may be named. Never name any individual person in this entry.
+    // Never name the firm (she asked, Dec 2026) or any individual person in this entry.
     slug: "law-firm-intake",
     role: "Client project",
     stat: "15–20 weekly inquiries for a three-attorney firm",
     mapTags: ["Process mapping", "Claude API", "Client project"],
     media: "law-firm-intake",
     visual: "intake-card",
-    title: "AI Intake Tool for Greene and Hafer",
+    title: "AI Intake Tool for a Three-Attorney Law Firm",
     italic: "Intake",
     tags: ["Process mapping", "Claude API", "Client project"],
     status: "In testing",
@@ -111,7 +111,7 @@ const allProjects: Project[] = [
     summary:
       "A screening form and dashboard that sorts 15–20 weekly inquiries for a three-attorney firm",
     lines: [],
-    metaTitle: "AI Intake Tool for Greene and Hafer | Elizabeth Tran",
+    metaTitle: "AI Intake Tool for a Three-Attorney Law Firm | Elizabeth Tran",
     writeup: {
       sections: [
         {
