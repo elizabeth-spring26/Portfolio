@@ -10,10 +10,11 @@ const chosen = ["Employee", "Unpaid wages", "Wrongful termination"];
 export function IntakeCard({ className }: { className?: string }) {
   return (
     <figure
-      className={`relative flex flex-col items-center justify-center overflow-hidden bg-[#e9e6dd] p-[5%] ${className ?? ""}`}
+      className={`relative flex flex-col justify-center overflow-hidden bg-white ${className ?? ""}`}
       aria-label="Example of the intake form's AI follow-up question, with sample answers"
     >
-      <div className="w-full max-w-[340px] rounded-[6px] bg-white px-4 py-3 text-ink shadow-[0_18px_40px_-22px_rgba(26,28,26,0.55)]">
+      {/* The form itself fills the card, cropped to the form with no frame around it */}
+      <div className="mx-auto w-full max-w-[400px] px-5 py-4 text-ink">
         <div className="flex items-center justify-between gap-3">
           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/50">Part 2 of 2 · Details</p>
           <span className="label rounded-full border border-ink/20 px-2 py-0.5 text-[8px] text-ink/55">Sample data</span>
