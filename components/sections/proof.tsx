@@ -89,7 +89,7 @@ export function ProofBar() {
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
 
   return (
-    <section aria-label="Proof" className="relative z-10 py-10 md:py-12">
+    <section aria-label="Proof" className="relative z-10 pb-6 pt-4 md:pb-8 md:pt-6">
       <div ref={ref} className="shell grid grid-cols-2 gap-x-6 gap-y-8 border-y border-dashed border-ink/25 py-8 md:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label}>

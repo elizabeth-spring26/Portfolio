@@ -9,7 +9,7 @@ export function WorkSection() {
   return (
     <section id="work" className="relative">
       <div className="shell relative z-10 pb-24 pt-10 md:pb-32 md:pt-14">
-        <SectionHeading index="02" label="Work" title="Selected work" italic="work" />
+        <SectionHeading index="01" label="Work" title="Selected work" italic="work" />
         <ProjectMap />
       </div>
     </section>

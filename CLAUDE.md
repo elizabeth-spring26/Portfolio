@@ -38,8 +38,9 @@ to read case studies that prove it.
 - `/components/nav.tsx` — Fixed `mix-blend-difference` nav + mobile drawer
 - `/components/sections/` — `proof`, `journey`, `work`, `testimonials`, `about`, `contact`
 - `/public/journey/` — Four Higgsfield watercolor chapters (Vietnam, Connecticut → Babson,
-  Building with AI, The city). `journey.tsx` is a flip-book after the proof bar
-  (painting left page, chapter right page; she asked for a book, Dec 2026); `city.webp`
+  Building with AI, The city). `journey.tsx` is a flip-book between the proof bar
+  and Selected work, with no heading or section number of its own (painting left
+  page, chapter right page; she asked for this, Dec 2026); `city.webp`
   is the contact backdrop, and the lantern thread ends on its painted lantern
   (anchor at 53.2% / 78.7% of the 16:9 image).
 - `/components/ui/editorial.tsx` — `Emph`, `Eyebrow`, `SectionHeading`, `StatusPill`
@@ -79,6 +80,8 @@ to read case studies that prove it.
   immersed look over a framed photo). Meta grid, rule, and footer strip sit at
   the bottom over a fade; only her darkened lower body sits behind text, and her
   face must stay clear above it at every size.
+- **No Recently block** (she deleted it, Dec 2026); the notes below about Recently are
+  historical.
 - Meta grid: "Diversity Leadership / *Scholar* at Babson College" (she asked
   to drop "Builder" and "marketer") + "Get in touch →" mailto under it, then
   Recently (Recently only at `lg`). She deleted the credentials line and the

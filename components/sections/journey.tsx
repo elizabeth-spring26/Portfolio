@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Emph, Eyebrow } from "@/components/ui/editorial";
 import { cn } from "@/lib/utils";
 
 /**
@@ -112,17 +111,9 @@ export function JourneySection() {
   const face = "absolute inset-0 overflow-hidden [backface-visibility:hidden]";
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="relative py-10 md:py-12">
-      <div className="shell grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-4">
-          <Eyebrow index="01" label="Journey" />
-          <h2 id="journey-title" className="mt-5 text-3xl uppercase leading-[1.08] tracking-[0.12em] md:text-4xl">
-            <Emph text="The journey so far" word="journey" />
-          </h2>
-          <p className="mt-4 hidden text-sm text-muted lg:block">Turn the pages: Vietnam to Babson to the city.</p>
-        </div>
-
-        <div className="lg:col-span-8">
+    <section id="journey" aria-label="My journey, as a book" className="relative py-6 md:py-8">
+      <div className="shell">
+        <div>
           <div
             className="relative mx-auto w-full max-w-[640px] [perspective:2200px]"
             onKeyDown={(e) => {

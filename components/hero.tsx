@@ -1,12 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 
-const recently = [
-  "Exploring voice restoration in Vietnam as a research project",
-  "Helped three startups reach 3,000+ users and 3M+ views on TikTok",
-  "Running partnerships at Babson's AI Lab, The Generator (Anthropic, OpenAI, Cursor, GitHub)",
-];
-
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 /** Feathers the rectangular photo into the black ground. */
@@ -118,8 +112,8 @@ export function Hero() {
       <div className="flex-1" aria-hidden="true" />
 
       {/* Meta grid. From xl it is framed on the photo: the middle track is the
-          visible (unfeathered) width of the portrait, so the heading and
-          "Recently" sit either side of her. */}
+          visible (unfeathered) width of the portrait, so the heading sits
+          beside her. */}
       <div className="relative z-30 grid grid-cols-2 gap-6 px-6 pb-6 sm:px-10 lg:grid-cols-4 lg:gap-8 xl:grid-cols-[minmax(0,1fr)_54vh_minmax(0,1fr)] xl:gap-0">
         <div className="anim-fade-up col-span-2 sm:col-span-1 xl:pr-8" style={d(1300)}>
           <h1 className="text-xl leading-tight md:text-2xl">
@@ -134,17 +128,6 @@ export function Hero() {
           >
             Get in touch →
           </a>
-        </div>
-
-        <div className="hidden lg:col-start-4 lg:block xl:col-start-3 xl:flex xl:pl-8">
-          <div className="anim-fade-up xl:w-[min(300px,calc(100%-2rem))]" style={d(1500)}>
-            <p className="label mb-2 text-paper/60">Recently</p>
-            <ul className="space-y-0.5 text-sm text-paper/90">
-              {recently.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
 

@@ -8,7 +8,7 @@ import { AboutSection } from "@/components/sections/about";
 import { ContactSection } from "@/components/sections/contact";
 import { LanternThread } from "@/components/scenery/lantern-thread";
 
-/** Hero, proof bar, journey, work, a short about card, testimonials, then contact. */
+/** Hero, proof bar, the journey book, work, a short about card, testimonials, then contact. */
 export default function Home() {
   return (
     <>
@@ -16,7 +16,7 @@ export default function Home() {
       <main id="main" className="relative">
         <Hero />
         {/* Ink ground of the hero eases into rice paper */}
-        <div className="h-20 bg-gradient-to-b from-ink to-paper md:h-28" aria-hidden="true" />
+        <div className="h-8 bg-gradient-to-b from-ink to-paper md:h-10" aria-hidden="true" />
         <ProofBar />
         <JourneySection />
         <WorkSection />
