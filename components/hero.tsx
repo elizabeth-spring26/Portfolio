@@ -20,7 +20,7 @@ const SILHOUETTE = `url("data:image/svg+xml,${encodeURIComponent(
 )}")`;
 
 const PORTRAIT_FRAME =
-  "pointer-events-none absolute bottom-0 left-1/2 h-[62vh] -translate-x-1/2 -translate-y-[18vh] sm:h-[75vh] sm:translate-y-0 lg:h-[90vh]";
+  "pointer-events-none absolute bottom-0 left-1/2 h-[62vh] -translate-x-1/2 -translate-y-[18vh] sm:h-[66vh] sm:translate-y-0 lg:h-[78vh]";
 
 function Portrait({ cutout = false }: { cutout?: boolean }) {
   const img = (
@@ -68,7 +68,7 @@ export function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex h-[100dvh] min-h-[640px] flex-col overflow-hidden bg-ink text-paper"
+      className="relative flex h-[86dvh] min-h-[600px] flex-col overflow-hidden bg-ink text-paper"
     >
       {/* Ground */}
       <div
@@ -84,7 +84,7 @@ export function Hero() {
 
       {/* Scrolling name: in front of the scenery, behind her head */}
       <div
-        className="anim-fade-up absolute inset-x-0 top-[30vh] z-20 overflow-hidden lg:top-[22vh]"
+        className="anim-fade-up absolute inset-x-0 top-[16vh] z-20 overflow-hidden sm:top-[23vh] lg:top-[17vh]"
         style={d(500)}
         aria-hidden="true"
       >
@@ -114,7 +114,7 @@ export function Hero() {
       {/* Meta grid. From xl it is framed on the photo: the middle track is the
           visible (unfeathered) width of the portrait, so the heading sits
           beside her. */}
-      <div className="relative z-30 grid grid-cols-2 gap-6 px-6 pb-6 sm:px-10 lg:grid-cols-4 lg:gap-8 xl:grid-cols-[minmax(0,1fr)_54vh_minmax(0,1fr)] xl:gap-0">
+      <div className="relative z-30 grid grid-cols-2 gap-6 px-6 pb-6 sm:px-10 lg:grid-cols-4 lg:gap-8 xl:grid-cols-[minmax(0,1fr)_47vh_minmax(0,1fr)] xl:gap-0">
         <div className="anim-fade-up col-span-2 sm:col-span-1 xl:pr-8" style={d(1300)}>
           <h1 className="text-xl leading-tight md:text-2xl">
             Diversity Leadership

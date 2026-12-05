@@ -8,7 +8,7 @@ import { ProjectMap } from "@/components/sections/project-map";
 export function WorkSection() {
   return (
     <section id="work" className="relative">
-      <div className="shell relative z-10 pb-24 pt-10 md:pb-32 md:pt-14">
+      <div className="shell relative z-10 pb-24 pt-8 md:pb-32 md:pt-10">
         <SectionHeading index="01" label="Work" title="Selected work" italic="work" />
         <ProjectMap />
       </div>

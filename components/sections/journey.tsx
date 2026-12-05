@@ -69,6 +69,31 @@ const spreads: { label: string; left: Page; right: Page }[] = [
 ];
 const LAST = spreads.length - 1;
 
+type PicturePage = Extract<Page, { kind: "picture" }>;
+
+/**
+ * A wide painting cropped into a tall page renders far wider than the page,
+ * so ask for an image that wide to keep it sharp. The same props are used to
+ * preload every painting, so a page turn never waits on (or flashes) an image.
+ */
+function Painting({ page, eager = false }: { page: PicturePage; eager?: boolean }) {
+  return (
+    <Image
+      src={page.src}
+      alt={eager ? "" : page.alt}
+      fill
+      quality={90}
+      loading={eager ? "eager" : undefined}
+      sizes={page.caption ? "(min-width: 640px) 480px, 60vw" : "(min-width: 640px) 560px, 70vw"}
+      className="object-cover"
+    />
+  );
+}
+
+const pictures = spreads
+  .flatMap((s) => [s.left, s.right])
+  .filter((p): p is PicturePage => p.kind === "picture");
+
 function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
   return (
     <div className="absolute inset-0 flex flex-col bg-paper">
@@ -82,7 +107,7 @@ function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
       {page.kind === "picture" ? (
         <div className="flex h-full flex-col p-2.5 sm:p-3.5">
           <div className="relative min-h-0 flex-1 overflow-hidden rounded-[2px]">
-            <Image src={page.src} alt={page.alt} fill sizes="(min-width: 1024px) 320px, 50vw" className="object-cover" />
+            <Painting key={page.src} page={page} />
           </div>
           {page.caption && (
             <p className="px-1 pb-0.5 pt-2.5 font-heading text-[13px] italic leading-snug text-ink/85 sm:pt-3 sm:text-base">
@@ -131,10 +156,10 @@ export function JourneySection() {
   const face = "absolute inset-0 overflow-hidden [backface-visibility:hidden]";
 
   return (
-    <section id="journey" aria-label="My story, as a book" className="relative py-6 md:py-8">
+    <section id="journey" aria-label="My story, as a book" className="relative py-2 md:py-4">
       <div className="shell">
         <div
-          className="relative mx-auto w-full max-w-[680px] [perspective:2200px]"
+          className="relative mx-auto w-full max-w-[560px] [perspective:2200px]"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") go(at + 1);
             if (e.key === "ArrowLeft") go(at - 1);
@@ -206,8 +231,17 @@ export function JourneySection() {
           </div>
         </div>
 
+        {/* Preload every painting at the size the pages use */}
+        <div className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
+          {pictures.map((p) => (
+            <div key={p.src} className="relative h-px w-px">
+              <Painting page={p} eager />
+            </div>
+          ))}
+        </div>
+
         {/* Controls */}
-        <div className="mx-auto mt-6 flex max-w-[680px] items-center justify-between">
+        <div className="mx-auto mt-4 flex max-w-[560px] items-center justify-between">
           <button
             type="button"
             onClick={() => go(at - 1)}
