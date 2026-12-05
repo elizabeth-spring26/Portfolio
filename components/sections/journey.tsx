@@ -41,7 +41,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       src: "/journey/babson.webp",
       alt: "Watercolor of a red-brick New England campus with a white steeple in autumn",
       caption:
-        "I always wanted to be around more people building, which is why I came to Babson, the #1 school for entrepreneurship. I'm studying Business and Applied AI.",
+        "I always wanted to be around more people building, which is why I came to Babson, the #1 school for entrepreneurship.",
     },
   },
   {
