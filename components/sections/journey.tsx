@@ -26,7 +26,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       alt: "Watercolor of rice paddies and a village below misty mountains in Vietnam",
     },
     // Not shown outright: the line appears on hover, focus or a first tap.
-    right: { kind: "story", chapter: "Vietnam", text: "My parents grew up in Vietnam after the war.", reveal: true },
+    right: { kind: "story", chapter: "Vietnam", text: "My parents came from Vietnam post-war.", reveal: true },
   },
   {
     label: "Connecticut and Babson",
@@ -34,7 +34,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       kind: "picture",
       src: "/journey/connecticut.webp",
       alt: "Watercolor of white clapboard houses and sailboats on the Connecticut shore",
-      caption: "They immigrated to Connecticut, where I grew up.",
+      caption: "They live in Connecticut, where I grew up.",
     },
     right: {
       kind: "picture",
