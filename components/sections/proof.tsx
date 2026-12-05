@@ -33,7 +33,7 @@ const stats: Stat[] = [
   {
     value: 3000,
     suffix: "+",
-    label: "Students reached",
+    label: "Student users reached",
     sources: [
       { label: "ProDream", href: "https://www.prodream.cn/en" },
       { label: "TikTok", href: "https://www.tiktok.com/@prodream.ai" },

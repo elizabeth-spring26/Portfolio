@@ -8,7 +8,7 @@ export function AboutSection() {
     <section id="about" className="relative py-14 md:py-20">
       <div className="shell">
         <FadeUp className="mx-auto max-w-3xl rounded-[4px] border border-dashed border-ink/25 bg-mist/50 p-7 md:p-10">
-          <Eyebrow index="02" label="About" />
+          <Eyebrow index="03" label="About" />
           <p className="mt-5 font-heading text-xl font-light leading-snug md:text-2xl">{story}</p>
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-ink/85 md:text-base">
             <p>

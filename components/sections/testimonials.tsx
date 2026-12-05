@@ -118,7 +118,7 @@ export function TestimonialsSection() {
     <section id="testimonials" className="relative py-20 md:py-28">
       <div className="shell">
         <SectionHeading
-          index="03"
+          index="04"
           label="Testimonials"
           title="In their words"
           italic="words"

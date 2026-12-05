@@ -32,9 +32,16 @@ to read case studies that prove it.
 - `/content/projects.ts` — **All project copy lives here.** Case study pages
   render only the sections that have content
 - `/content/site.ts` — Email, LinkedIn, resume path, availability line, nav links
-- `/components/hero.tsx` — 100dvh hero (scrolling name, portrait, meta grid)
+- `/components/hero.tsx` — 100dvh hero (scrolling name, portrait, meta grid). The name
+  runs in front of the photo's scenery but **behind her head**: a second copy of the
+  portrait, masked to a hand-traced outline (`OUTLINE`), sits above the name.
 - `/components/nav.tsx` — Fixed `mix-blend-difference` nav + mobile drawer
-- `/components/sections/` — `proof`, `work`, `testimonials`, `about`, `contact`
+- `/components/sections/` — `proof`, `journey`, `work`, `testimonials`, `about`, `contact`
+- `/public/journey/` — Four Higgsfield watercolor chapters (Vietnam, Connecticut → Babson,
+  Building with AI, The city). `journey.tsx` is a flip-book after the proof bar
+  (painting left page, chapter right page; she asked for a book, Dec 2026); `city.webp`
+  is the contact backdrop, and the lantern thread ends on its painted lantern
+  (anchor at 53.2% / 78.7% of the 16:9 image).
 - `/components/ui/editorial.tsx` — `Emph`, `Eyebrow`, `SectionHeading`, `StatusPill`
 - `/components/ui/fade-up.tsx` — Framer Motion scroll reveal (y 30→0, 0.8s, once)
 - `/public/headshot.jpg` — Hero portrait (9:16 source)

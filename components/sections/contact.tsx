@@ -1,20 +1,16 @@
 import { site } from "@/content/site";
 import { Emph, Eyebrow } from "@/components/ui/editorial";
-import { Scene } from "@/components/scenery/scene";
-import { cityLayers } from "@/components/scenery/scenes";
-import { Lantern } from "@/components/scenery/motifs";
+import Image from "next/image";
 
 /**
- * The next chapter: a city across the water, hazy and glowing in the
- * distance. NYC-inspired, not a real skyline. A lantern floats over the
- * water; its thread runs back up the page to Reconnecting Through Voice.
+ * The next chapter: a watercolor city across the water at dusk (Higgsfield,
+ * not a real skyline). The painted lantern on the water is where the thread
+ * from Reconnecting Through Voice ends. The image keeps its 16:9 shape from
+ * md up, so the anchor sits on the lantern at every width.
  */
 export function ContactSection() {
   return (
-    <section id="contact" className="relative flex min-h-[100svh] flex-col overflow-hidden">
-      <Scene layers={cityLayers()} />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-paper to-transparent" aria-hidden="true" />
-
+    <section id="contact" className="relative flex flex-col overflow-hidden">
       <div className="shell relative z-10 pt-24 md:pt-32">
         <Eyebrow label="The city · The next chapter" className="text-ink/75" />
         <h2 className="mt-5 text-4xl uppercase tracking-[0.12em] md:text-6xl">
@@ -48,27 +44,27 @@ export function ContactSection() {
         </div>
       </div>
 
-      {/* The lantern on the water, where the thread ends */}
-      <div className="pointer-events-none relative z-10 flex-1" aria-hidden="true">
-        <div className="bob absolute bottom-[16%] left-[12%] md:left-[18%]">
-          <Lantern className="h-14 w-auto md:h-16" />
-          <span data-thread-end className="absolute left-1/2 top-0 h-px w-px" />
-        </div>
+      {/* The city, its pale sky tucked under the buttons */}
+      <div className="relative -mt-4 min-h-[52svh] w-full md:-mt-[7vw] md:aspect-[16/9] md:min-h-0" aria-hidden="true">
+        <Image src="/journey/city.webp" alt="" fill sizes="100vw" className="object-cover" />
+        <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-paper to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-paper/90 to-transparent" />
+        <span data-thread-end className="absolute left-[53.2%] top-[78.7%] h-px w-px" />
       </div>
 
-      <footer className="shell relative z-10 flex flex-col gap-4 pb-8 pt-6 text-xs text-paper/80 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="shell absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 pb-8 pt-6 text-xs text-ink/75 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>© 2026 Elizabeth Tran</span>
           <a
             href={site.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors duration-300 hover:text-paper"
+            className="transition-colors duration-300 hover:text-ink"
           >
             LinkedIn
           </a>
           {site.resume && (
-            <a href={site.resume} className="transition-colors duration-300 hover:text-paper">
+            <a href={site.resume} className="transition-colors duration-300 hover:text-ink">
               Resume
             </a>
           )}

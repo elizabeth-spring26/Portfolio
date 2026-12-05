@@ -13,8 +13,60 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 const FEATHER = "radial-gradient(ellipse 60% 56% at 50% 42%, #000 44%, transparent 86%)";
 
 /**
- * One 100dvh composition. The name scrolls behind a large, centred portrait
- * that is feathered into the black. The meta grid, rule, and footer strip sit
+ * Her head, hair and shoulders, traced by hand on headshot.jpg (1080x1920)
+ * with a soft edge. The viewBox is the part of the photo the 3:4 frame shows
+ * (object-position 50% 92% crops 441.6px off the top), so the outline stays
+ * on her at every size. A second copy of the portrait, masked to this shape,
+ * sits above the name: the name passes behind her, in front of the scenery.
+ */
+const OUTLINE =
+  "530,795 580,780 630,785 670,805 700,830 720,870 740,920 755,980 770,1040 780,1100 800,1160 820,1220 840,1280 860,1340 870,1400 870,1460 880,1600 880,1920 300,1920 310,1600 310,1480 280,1460 250,1440 270,1380 310,1320 350,1260 380,1200 400,1140 415,1080 420,1020 425,960 430,900 435,865 460,850 490,820";
+const SILHOUETTE = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 441.6 1080 1440' preserveAspectRatio='none'><filter id='f'><feGaussianBlur stdDeviation='5'/></filter><polygon points='${OUTLINE}' fill='black' filter='url(#f)'/></svg>`
+)}")`;
+
+const PORTRAIT_FRAME =
+  "pointer-events-none absolute bottom-0 left-1/2 h-[62vh] -translate-x-1/2 -translate-y-[18vh] sm:h-[75vh] sm:translate-y-0 lg:h-[90vh]";
+
+function Portrait({ cutout = false }: { cutout?: boolean }) {
+  const img = (
+    <Image
+      src="/headshot.jpg"
+      alt={cutout ? "" : "Elizabeth Tran"}
+      fill
+      priority
+      sizes="(min-width: 1024px) 68vh, 56vh"
+      className="object-cover"
+      style={{ objectPosition: "50% 92%", filter: "saturate(0.72) brightness(0.95)" }}
+    />
+  );
+  return (
+    <div
+      className="anim-portrait-in relative h-full"
+      style={{ aspectRatio: "3 / 4", WebkitMaskImage: FEATHER, maskImage: FEATHER }}
+    >
+      {cutout ? (
+        <div
+          className="absolute inset-0"
+          style={{
+            WebkitMaskImage: SILHOUETTE,
+            maskImage: SILHOUETTE,
+            WebkitMaskSize: "100% 100%",
+            maskSize: "100% 100%",
+          }}
+        >
+          {img}
+        </div>
+      ) : (
+        img
+      )}
+    </div>
+  );
+}
+
+/**
+ * One 100dvh composition. The name scrolls across a large, centred portrait
+ * feathered into the black, passing behind her head. The meta grid, rule, and footer strip sit
  * at the bottom over a fade, so text only ever crosses the darkened lower body;
  * her face stays clear above it at every size.
  */
@@ -31,9 +83,14 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Scrolling name, passing behind the portrait */}
+      {/* Portrait: large, centred, feathered into the ground */}
+      <div className={`${PORTRAIT_FRAME} z-10`}>
+        <Portrait />
+      </div>
+
+      {/* Scrolling name: in front of the scenery, behind her head */}
       <div
-        className="anim-fade-up absolute inset-x-0 top-[14vh] z-10 overflow-hidden"
+        className="anim-fade-up absolute inset-x-0 top-[30vh] z-20 overflow-hidden lg:top-[22vh]"
         style={d(500)}
         aria-hidden="true"
       >
@@ -46,22 +103,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Portrait: large, centred, feathered into the ground */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 z-20 h-[62vh] -translate-x-1/2 -translate-y-[18vh] sm:h-[75vh] sm:translate-y-0 lg:h-[90vh]">
-        <div
-          className="anim-portrait-in relative h-full"
-          style={{ aspectRatio: "3 / 4", WebkitMaskImage: FEATHER, maskImage: FEATHER }}
-        >
-          <Image
-            src="/headshot.jpg"
-            alt="Elizabeth Tran"
-            fill
-            priority
-            sizes="(min-width: 1024px) 68vh, 56vh"
-            className="object-cover"
-            style={{ objectPosition: "50% 92%", filter: "saturate(0.72) brightness(0.95)" }}
-          />
-        </div>
+      {/* The same portrait, cut to her outline, over the name */}
+      <div className={`${PORTRAIT_FRAME} z-[22]`} aria-hidden="true">
+        <Portrait cutout />
       </div>
 
       {/* Fade under the text so it stays readable over the photo */}
