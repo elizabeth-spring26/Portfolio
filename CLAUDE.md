@@ -148,7 +148,8 @@ to read case studies that prove it.
 - Protected numbers (never change, never drop): **2M+** TikTok views (not 5M+),
   **$100K Solutions Supported** at AI Technology Partners (she made client
   training materials; never "Solutions Built"), **3,000+** students reached,
-  **80+** businesses consulted, **$3,000+** revenue from two paying clients,
+  **80+** businesses consulted (she removed the $3,000+ revenue figure, Dec 2026;
+  don't bring it back),
   **3 sponsors, 500+ students, 50 schools** at the Generator hackathon (sponsors
   via warm intro outreach, schools via outreach around Boston),
   **6 different bank accounts** on the Daily Cash Agent (never "6 accounts

@@ -17,7 +17,7 @@ export function AboutSection() {
               lab, and Student Lead for the AI &amp; Small Business Bootcamp (G1000 Program).
             </p>
             <p>
-              Building custom AI workflows for two paying clients ($3,000+ in revenue) taught me the most
+              Building custom AI workflows for two paying clients taught me the most
               important lesson fast: most clients ask for a tool, but what they need is a clearer problem.
             </p>
           </div>
