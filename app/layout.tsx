@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Elizabeth Tran is a builder at Babson College who turns messy user problems into shipped AI products.";
+  "Elizabeth Tran studies Business Administration and Applied AI at Babson College and turns messy user problems into shipped AI products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://elizabeth-tran-portfolio-one.vercel.app"),
