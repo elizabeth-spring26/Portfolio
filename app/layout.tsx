@@ -24,17 +24,17 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://elizabeth-tran-portfolio-one.vercel.app"),
-  title: "Elizabeth Tran — Builder & Operator",
+  title: "Elizabeth Tran",
   description,
   authors: [{ name: "Elizabeth Tran" }],
   openGraph: {
-    title: "Elizabeth Tran — Builder & Operator",
+    title: "Elizabeth Tran",
     description,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elizabeth Tran — Builder & Operator",
+    title: "Elizabeth Tran",
     description,
   },
 };

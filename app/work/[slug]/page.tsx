@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Params): Metadata {
   const p = getProject(params.slug);
   if (!p) return {};
-  const title = p.metaTitle ?? `${p.title} — Elizabeth Tran`;
+  const title = p.metaTitle ?? `${p.title} | Elizabeth Tran`;
   const url = `/work/${p.slug}`;
   const description = p.tldr ?? p.stat;
   return {
