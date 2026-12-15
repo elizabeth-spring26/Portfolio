@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -11,11 +11,14 @@ import { cn } from "@/lib/utils";
  * Turning a page flips a leaf around the spine. Paintings generated with
  * Higgsfield in one watercolor series (public/journey). Arrow buttons, the
  * dots, a click on either page, the arrow keys and a swipe all turn pages;
- * reduced motion turns them instantly.
+ * reduced motion turns them instantly. While it is on screen the book also
+ * turns its own pages, like a short animation; it pauses while hovered or
+ * focused and stops for good once the reader turns a page themselves.
+ * Reduced motion turns autoplay off.
  */
 type Page =
   | { kind: "picture"; src: string; alt: string; caption?: string }
-  | { kind: "story"; chapter: string; text: string; aside?: string; question?: string; reveal?: boolean };
+  | { kind: "story"; chapter: string; lead?: string; text: string; aside?: string; question?: string; reveal?: boolean };
 
 const spreads: { label: string; left: Page; right: Page }[] = [
   {
@@ -26,7 +29,13 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       alt: "Watercolor of rice paddies and a village below misty mountains in Vietnam",
     },
     // Not shown outright: the line appears on hover, focus or a first tap.
-    right: { kind: "story", chapter: "Vietnam", text: "My parents came from Vietnam post-war.", reveal: true },
+    right: {
+      kind: "story",
+      chapter: "Vietnam",
+      lead: "I'm Vietnamese-American.",
+      text: "My parents came from Vietnam post-war.",
+      reveal: true,
+    },
   },
   {
     label: "Connecticut and Babson",
@@ -120,9 +129,11 @@ function PageView({ page, side, revealed = true }: { page: Page; side: "left" | 
       ) : (
         <div className="flex h-full flex-col justify-center px-5 py-4 sm:px-9">
           <p className="label text-ink/50">{page.chapter}</p>
+          {page.lead && <p className="mt-2 font-heading text-lg leading-snug sm:mt-3 sm:text-[1.7rem]">{page.lead}</p>}
           <p
             className={cn(
-              "mt-2 font-heading text-lg leading-snug transition-opacity duration-500 sm:mt-3 sm:text-[1.7rem]",
+              "mt-2 font-heading leading-snug transition-opacity duration-500 sm:mt-3",
+              page.lead ? "text-[15px] text-ink/80 sm:text-xl" : "text-lg sm:text-[1.7rem]",
               hidden && "opacity-0"
             )}
           >
@@ -155,6 +166,32 @@ export function JourneySection() {
   const [turn, setTurn] = useState<Turn | null>(null);
   const [revealed, setRevealed] = useState(false);
   const touchX = useRef<number | null>(null);
+  const bookRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [auto, setAuto] = useState(true);
+
+  // Autoplay only while the book is on screen.
+  useEffect(() => {
+    const el = bookRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Turn a page every few seconds; hold the last spread longer, then start over.
+  useEffect(() => {
+    if (!auto || reduce || !inView || paused || turn) return;
+    const id = window.setTimeout(() => go(at === LAST ? 0 : at + 1), at === LAST ? 6000 : 4200);
+    return () => window.clearTimeout(id);
+  });
+
+  /** A page turn the reader asked for ends autoplay. */
+  const userGo = (to: number) => {
+    setAuto(false);
+    go(to);
+  };
 
   const go = (to: number) => {
     if (turn || to === at || to < 0 || to > LAST) return;
@@ -178,17 +215,22 @@ export function JourneySection() {
     <section id="journey" aria-label="My story, as a book" className="relative py-2 md:py-4">
       <div className="shell">
         <div
+          ref={bookRef}
           className="relative mx-auto w-full max-w-[560px] [perspective:2200px]"
+          onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+          onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") go(at + 1);
-            if (e.key === "ArrowLeft") go(at - 1);
+            if (e.key === "ArrowRight") userGo(at + 1);
+            if (e.key === "ArrowLeft") userGo(at - 1);
           }}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
             if (touchX.current === null) return;
             const dx = e.changedTouches[0].clientX - touchX.current;
             touchX.current = null;
-            if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1));
+            if (Math.abs(dx) > 40) userGo(at + (dx < 0 ? 1 : -1));
           }}
         >
           {/* Page edges stacked under the book */}
@@ -198,7 +240,7 @@ export function JourneySection() {
           <div className="relative grid aspect-[2/1.35] grid-cols-2 rounded-[4px] sm:aspect-[2/1.1]">
             <button
               type="button"
-              onClick={() => go(at - 1)}
+              onClick={() => userGo(at - 1)}
               disabled={at === 0}
               aria-label="Previous page"
               className="relative overflow-hidden rounded-l-[4px] text-left disabled:cursor-default"
@@ -208,8 +250,11 @@ export function JourneySection() {
             <button
               type="button"
               onClick={() => {
-                if (spreads[at].right.kind === "story" && spreads[at].right.reveal && !revealed) return setRevealed(true);
-                go(at + 1);
+                if (spreads[at].right.kind === "story" && spreads[at].right.reveal && !revealed) {
+                  setAuto(false);
+                  return setRevealed(true);
+                }
+                userGo(at + 1);
               }}
               onPointerEnter={(e) => e.pointerType === "mouse" && setRevealed(true)}
               disabled={at === LAST}
@@ -267,7 +312,7 @@ export function JourneySection() {
         <div className="mx-auto mt-4 flex max-w-[560px] items-center justify-between">
           <button
             type="button"
-            onClick={() => go(at - 1)}
+            onClick={() => userGo(at - 1)}
             disabled={at === 0}
             className="label rounded-full border border-ink/25 px-4 py-2 transition-colors duration-300 hover:border-ink disabled:opacity-30 disabled:hover:border-ink/25"
           >
@@ -278,7 +323,7 @@ export function JourneySection() {
               <button
                 key={s.label}
                 type="button"
-                onClick={() => go(k)}
+                onClick={() => userGo(k)}
                 aria-label={`Page ${k + 1}: ${s.label}`}
                 aria-current={k === at ? "step" : undefined}
                 className="flex h-6 w-6 items-center justify-center"
@@ -294,17 +339,17 @@ export function JourneySection() {
           </div>
           <button
             type="button"
-            onClick={() => go(at + 1)}
+            onClick={() => userGo(at + 1)}
             disabled={at === LAST}
             className="label rounded-full border border-ink/25 px-4 py-2 transition-colors duration-300 hover:border-ink disabled:opacity-30 disabled:hover:border-ink/25"
           >
             Next →
           </button>
         </div>
-        <p className="sr-only" aria-live="polite">
+        <p className="sr-only" aria-live={auto ? "off" : "polite"}>
           Page {at + 1} of {spreads.length}:{" "}
           {[spreads[at].left, spreads[at].right]
-            .map((p) => (p.kind === "story" ? [p.text, p.aside, p.question].filter(Boolean).join(" ") : p.caption ?? ""))
+            .map((p) => (p.kind === "story" ? [p.lead, p.text, p.aside, p.question].filter(Boolean).join(" ") : p.caption ?? ""))
             .join(" ")}
         </p>
       </div>
