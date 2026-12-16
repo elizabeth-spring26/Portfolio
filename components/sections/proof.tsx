@@ -39,17 +39,6 @@ const stats: Stat[] = [
       { label: "TikTok", href: "https://www.tiktok.com/@prodream.ai" },
     ],
   },
-  {
-    value: 80,
-    suffix: "+",
-    label: "Small businesses consulted",
-    sources: [
-      {
-        label: "The Generator",
-        href: "https://www.babson.edu/thegenerator/community/ai-innovators-bootcamp/",
-      },
-    ],
-  },
 ];
 
 function format(n: number, prefix = "", suffix = "") {
@@ -90,7 +79,7 @@ export function ProofBar() {
 
   return (
     <section aria-label="Proof" className="relative z-10 pb-6 pt-4 md:pb-8 md:pt-6">
-      <div ref={ref} className="shell grid grid-cols-2 gap-x-6 gap-y-8 border-y border-dashed border-ink/25 py-8 md:grid-cols-4">
+      <div ref={ref} className="shell grid grid-cols-1 gap-x-6 gap-y-8 border-y border-dashed border-ink/25 py-8 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label}>
             <p className="tnum font-heading text-4xl font-light leading-none tracking-[0.04em] text-cobalt md:text-5xl">

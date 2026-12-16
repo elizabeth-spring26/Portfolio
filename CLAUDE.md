@@ -40,7 +40,7 @@ to read case studies that prove it.
 - `/public/journey/` — Higgsfield watercolors (Vietnam, Connecticut, Babson, Building,
   The city). The book tells her story in her words: "My parents came from Vietnam
   post-war." was deleted (Dec 2026); the Vietnam page reads "I'm Vietnamese-American."
-  (shown outright, no hover reveal). "They settled in Connecticut, where I grew up."; "I always wanted to be
+  (shown outright, no hover reveal). "I'm from Connecticut." (replaced "They settled in Connecticut, where I grew up.", Dec 2026); "I always wanted to be
   around more people building, which is why I came to Babson." (no "#1 school for
   entrepreneurship", she removed it Dec 2026; no degree line here, it is in the hero); "Now I'm building"; "Next, I want to be in the city. Which one?" Captions are upright, not italic.
   Animation (she asked, Dec 2026): on scroll into view the book rises off the table to
@@ -152,8 +152,8 @@ to read case studies that prove it.
 - Protected numbers (never change, never drop): **2M+** TikTok views (not 5M+),
   **$100K Solutions Supported** at AI Technology Partners (she made client
   training materials; never "Solutions Built"), **3,000+** students reached,
-  **80+** businesses consulted (she removed the $3,000+ revenue figure, Dec 2026;
-  don't bring it back),
+  **80+** businesses consulted on the bootcamp project only (she removed it from the
+  proof bar, Dec 2026, and the $3,000+ revenue figure; don't bring either back),
   **3 sponsors, 500+ students, 50 schools** at the Generator hackathon (sponsors
   via warm intro outreach, schools via outreach around Boston),
   **6 different bank accounts** on the Daily Cash Agent (never "6 accounts
