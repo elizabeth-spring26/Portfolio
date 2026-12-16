@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Moving the mouse leaves a short trail of soft lantern-orange drops that fade
- * like watercolor, and a thin ring eases after the pointer, growing over
- * anything clickable. Mouse and trackpad only (never touch), and off entirely
+ * Moving the mouse blows small soap bubbles onto the page: each one floats up,
+ * wobbles, swells a little and pops. A thin ring eases after the pointer,
+ * growing over anything clickable (she asked for bubbles, Dec 2026). Mouse and trackpad only (never touch), and off entirely
  * under reduced motion. The native cursor stays.
  */
 export function CursorTrail() {
@@ -29,7 +29,7 @@ export function CursorTrail() {
     };
     resize();
 
-    type Drop = { x: number; y: number; r: number; life: number };
+    type Drop = { x: number; y: number; r: number; life: number; vx: number; vy: number; phase: number; decay: number };
     const drops: Drop[] = [];
     const mouse = { x: -100, y: -100, seen: false };
     const ringPos = { x: -100, y: -100, scale: 1, target: 1 };
@@ -52,13 +52,18 @@ export function CursorTrail() {
       const dx = mouse.x - last.x;
       const dy = mouse.y - last.y;
       const dist = Math.hypot(dx, dy);
-      const steps = Math.min(12, Math.floor(dist / 6));
-      for (let i = 1; i <= steps; i++) {
+      // One bubble for every ~28px travelled, so it stays light.
+      const steps = Math.min(4, Math.floor(dist / 28));
+      for (let i = 1; i <= steps && drops.length < 60; i++) {
         drops.push({
           x: last.x + (dx * i) / steps,
           y: last.y + (dy * i) / steps,
-          r: 3 + Math.random() * 3,
+          r: 4 + Math.random() * 9,
           life: 1,
+          vx: (Math.random() - 0.5) * 0.6 + dx * 0.004,
+          vy: -0.4 - Math.random() * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          decay: 0.006 + Math.random() * 0.006,
         });
       }
       if (steps) last = { x: mouse.x, y: mouse.y };
@@ -78,18 +83,33 @@ export function CursorTrail() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       for (let i = drops.length - 1; i >= 0; i--) {
         const d = drops[i];
-        d.life -= 0.028;
+        d.life -= d.decay;
         if (d.life <= 0) {
           drops.splice(i, 1);
           continue;
         }
-        const r = d.r * (1.6 - d.life * 0.6);
-        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, r);
-        g.addColorStop(0, `rgba(217,119,43,${0.42 * d.life})`);
-        g.addColorStop(1, "rgba(217,119,43,0)");
-        ctx.fillStyle = g;
+        d.phase += 0.08;
+        d.x += d.vx + Math.sin(d.phase) * 0.35;
+        d.y += d.vy;
+        d.vy *= 0.995;
+        // Swell slightly as it rises; the last moments are the pop.
+        const popping = d.life < 0.12;
+        const r = d.r * (1 + (1 - d.life) * 0.35) * (popping ? 1 + (0.12 - d.life) * 4 : 1);
+        const a = popping ? d.life / 0.12 : Math.min(1, (1 - d.life) * 8);
+        // Film: faint orange body, darker rim, white glint.
+        const body = ctx.createRadialGradient(d.x, d.y, r * 0.55, d.x, d.y, r);
+        body.addColorStop(0, `rgba(217,119,43,${0.04 * a})`);
+        body.addColorStop(1, `rgba(217,119,43,${0.22 * a})`);
+        ctx.fillStyle = body;
         ctx.beginPath();
         ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = popping ? 0.6 : 1;
+        ctx.strokeStyle = `rgba(217,119,43,${0.65 * a})`;
+        ctx.stroke();
+        ctx.fillStyle = `rgba(255,255,255,${0.85 * a})`;
+        ctx.beginPath();
+        ctx.ellipse(d.x - r * 0.38, d.y - r * 0.4, r * 0.22, r * 0.12, -0.7, 0, Math.PI * 2);
         ctx.fill();
       }
       ringPos.x += (mouse.x - ringPos.x) * 0.18;

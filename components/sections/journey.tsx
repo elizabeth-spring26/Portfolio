@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
  * Higgsfield in one watercolor series (public/journey). Arrow buttons, the
  * dots, a click on either page, the arrow keys and a swipe all turn pages;
  * reduced motion turns them instantly. While it is on screen the book also
- * turns its own pages, like a short animation; it pauses while hovered or
+ * riffles fast through every page as it arrives, flips back to the start, then
+ * keeps turning its own pages, like a short animation; it pauses while hovered or
  * focused and stops for good once the reader turns a page themselves.
  * Reduced motion turns autoplay off.
  */
@@ -145,6 +146,8 @@ export function JourneySection() {
   const [auto, setAuto] = useState(true);
   const [arrived, setArrived] = useState(false);
   const turned = useRef(false);
+  // On arrival the book riffles through every page fast, then flips back to the start.
+  const [riffle, setRiffle] = useState(true);
 
   // Autoplay only while the book is on screen.
   useEffect(() => {
@@ -157,8 +160,18 @@ export function JourneySection() {
 
   // Turn a page every few seconds; hold the last spread longer, then start over.
   useEffect(() => {
-    if (!auto || reduce || !arrived || !inView || paused || turn) return;
-    const wait = !turned.current ? 1400 : at === LAST ? 6000 : 4200;
+    if (!riffle || !auto || reduce || !arrived || !inView || turn) return;
+    const id = window.setTimeout(() => {
+      if (at < LAST) return go(at + 1);
+      setRiffle(false);
+      go(0);
+    }, at === 0 ? 120 : 60);
+    return () => window.clearTimeout(id);
+  });
+
+  useEffect(() => {
+    if (riffle || !auto || reduce || !arrived || !inView || paused || turn) return;
+    const wait = !turned.current ? 1600 : at === LAST ? 4000 : 2800;
     const id = window.setTimeout(() => {
       turned.current = true;
       go(at === LAST ? 0 : at + 1);
@@ -169,6 +182,7 @@ export function JourneySection() {
   /** A page turn the reader asked for ends autoplay. */
   const userGo = (to: number) => {
     setAuto(false);
+    setRiffle(false);
     go(to);
   };
 
@@ -202,7 +216,7 @@ export function JourneySection() {
           initial={{ rotateX: 62, scale: 0.72, y: 70 }}
           whileInView={{ rotateX: 0, scale: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           onAnimationComplete={() => setArrived(true)}
           onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
           onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
@@ -256,7 +270,7 @@ export function JourneySection() {
                 )}
                 initial={{ rotateY: 0 }}
                 animate={{ rotateY: turn.dir === 1 ? -180 : 180 }}
-                transition={{ duration: 0.75, ease: [0.645, 0.045, 0.355, 1] }}
+                transition={{ duration: riffle ? 0.32 : 0.5, ease: [0.645, 0.045, 0.355, 1] }}
                 onAnimationComplete={finish}
                 aria-hidden="true"
               >

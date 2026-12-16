@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { site } from "@/content/site";
-import { HeroStats } from "@/components/sections/proof";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
@@ -129,11 +128,6 @@ export function Hero() {
           >
             Get in touch →
           </a>
-        </div>
-
-        {/* The numbers, small, on the other side of her photo */}
-        <div className="col-span-2 sm:col-span-1 lg:col-span-3 xl:col-span-1 xl:col-start-3">
-          <HeroStats style={d(1400)} />
         </div>
       </div>
 
