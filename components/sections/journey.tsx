@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  */
 type Page =
   | { kind: "picture"; src: string; alt: string; caption?: string }
-  | { kind: "story"; chapter: string; lead?: string; text: string; aside?: string; question?: string; reveal?: boolean };
+  | { kind: "story"; chapter: string; text: string; aside?: string; question?: string };
 
 const spreads: { label: string; left: Page; right: Page }[] = [
   {
@@ -28,14 +28,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       src: "/journey/vietnam.webp",
       alt: "Watercolor of rice paddies and a village below misty mountains in Vietnam",
     },
-    // Not shown outright: the line appears on hover, focus or a first tap.
-    right: {
-      kind: "story",
-      chapter: "Vietnam",
-      lead: "I'm Vietnamese-American.",
-      text: "My parents came from Vietnam post-war.",
-      reveal: true,
-    },
+    right: { kind: "story", chapter: "Vietnam", text: "I'm Vietnamese-American." },
   },
   {
     label: "Connecticut and Babson",
@@ -50,7 +43,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       src: "/journey/babson.webp",
       alt: "Watercolor of a red-brick New England campus with a white steeple in autumn",
       caption:
-        "I always wanted to be around more people building, which is why I came to Babson, the #1 school for entrepreneurship.",
+        "I always wanted to be around more people building, which is why I came to Babson.",
     },
   },
   {
@@ -104,8 +97,7 @@ const pictures = spreads
   .flatMap((s) => [s.left, s.right])
   .filter((p): p is PicturePage => p.kind === "picture");
 
-function PageView({ page, side, revealed = true }: { page: Page; side: "left" | "right"; revealed?: boolean }) {
-  const hidden = page.kind === "story" && page.reveal && !revealed;
+function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
   return (
     <div className="absolute inset-0 flex flex-col bg-paper">
       {/* Shade toward the spine */}
@@ -129,25 +121,7 @@ function PageView({ page, side, revealed = true }: { page: Page; side: "left" | 
       ) : (
         <div className="flex h-full flex-col justify-center px-5 py-4 sm:px-9">
           <p className="label text-ink/50">{page.chapter}</p>
-          {page.lead && <p className="mt-2 font-heading text-lg leading-snug sm:mt-3 sm:text-[1.7rem]">{page.lead}</p>}
-          <p
-            className={cn(
-              "mt-2 font-heading leading-snug transition-opacity duration-500 sm:mt-3",
-              page.lead ? "text-[15px] text-ink/80 sm:text-xl" : "text-lg sm:text-[1.7rem]",
-              hidden && "opacity-0"
-            )}
-          >
-            {page.text}
-          </p>
-          {page.reveal && (
-            <p
-              className={cn("label mt-3 text-ink/40 transition-opacity duration-300", !hidden && "opacity-0")}
-              aria-hidden="true"
-            >
-              <span className="[@media(hover:none)]:hidden">Hover to read</span>
-              <span className="hidden [@media(hover:none)]:inline">Tap to read</span>
-            </p>
-          )}
+          <p className="mt-2 font-heading text-lg leading-snug sm:mt-3 sm:text-[1.7rem]">{page.text}</p>
           {page.aside && <p className="mt-2 text-xs leading-relaxed text-ink/75 sm:mt-3 sm:text-sm">{page.aside}</p>}
           {page.question && (
             <p className="mt-3 font-heading text-lg italic leading-snug text-cobalt sm:mt-4 sm:text-[1.7rem]">{page.question}</p>
@@ -164,12 +138,13 @@ export function JourneySection() {
   const reduce = useReducedMotion();
   const [at, setAt] = useState(0);
   const [turn, setTurn] = useState<Turn | null>(null);
-  const [revealed, setRevealed] = useState(false);
   const touchX = useRef<number | null>(null);
   const bookRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const [auto, setAuto] = useState(true);
+  const [arrived, setArrived] = useState(false);
+  const turned = useRef(false);
 
   // Autoplay only while the book is on screen.
   useEffect(() => {
@@ -182,8 +157,12 @@ export function JourneySection() {
 
   // Turn a page every few seconds; hold the last spread longer, then start over.
   useEffect(() => {
-    if (!auto || reduce || !inView || paused || turn) return;
-    const id = window.setTimeout(() => go(at === LAST ? 0 : at + 1), at === LAST ? 6000 : 4200);
+    if (!auto || reduce || !arrived || !inView || paused || turn) return;
+    const wait = !turned.current ? 1400 : at === LAST ? 6000 : 4200;
+    const id = window.setTimeout(() => {
+      turned.current = true;
+      go(at === LAST ? 0 : at + 1);
+    }, wait);
     return () => window.clearTimeout(id);
   });
 
@@ -214,9 +193,17 @@ export function JourneySection() {
   return (
     <section id="journey" aria-label="My story, as a book" className="relative py-2 md:py-4">
       <div className="shell">
-        <div
+        {/* The book rises off the table to face the screen, then starts turning its pages. */}
+        <div className="[perspective:1400px]">
+        <motion.div
           ref={bookRef}
           className="relative mx-auto w-full max-w-[560px] [perspective:2200px]"
+          style={{ transformOrigin: "50% 100%" }}
+          initial={{ rotateX: 62, scale: 0.72, y: 70 }}
+          whileInView={{ rotateX: 0, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+          onAnimationComplete={() => setArrived(true)}
           onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
           onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
           onFocus={() => setPaused(true)}
@@ -249,19 +236,12 @@ export function JourneySection() {
             </button>
             <button
               type="button"
-              onClick={() => {
-                if (spreads[at].right.kind === "story" && spreads[at].right.reveal && !revealed) {
-                  setAuto(false);
-                  return setRevealed(true);
-                }
-                userGo(at + 1);
-              }}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setRevealed(true)}
+              onClick={() => userGo(at + 1)}
               disabled={at === LAST}
               aria-label="Next page"
               className="relative overflow-hidden rounded-r-[4px] text-left disabled:cursor-default"
             >
-              <PageView page={under.right} side="right" revealed={revealed} />
+              <PageView page={under.right} side="right" />
             </button>
 
             {/* The spine */}
@@ -282,7 +262,7 @@ export function JourneySection() {
               >
                 <div className={cn(face, turn.dir === 1 ? "rounded-r-[4px]" : "rounded-l-[4px]")}>
                   {turn.dir === 1 ? (
-                    <PageView page={spreads[at].right} side="right" revealed={revealed} />
+                    <PageView page={spreads[at].right} side="right" />
                   ) : (
                     <PageView page={spreads[at].left} side="left" />
                   )}
@@ -297,6 +277,7 @@ export function JourneySection() {
               </motion.div>
             )}
           </div>
+        </motion.div>
         </div>
 
         {/* Preload every painting at the size the pages use */}
@@ -349,7 +330,7 @@ export function JourneySection() {
         <p className="sr-only" aria-live={auto ? "off" : "polite"}>
           Page {at + 1} of {spreads.length}:{" "}
           {[spreads[at].left, spreads[at].right]
-            .map((p) => (p.kind === "story" ? [p.lead, p.text, p.aside, p.question].filter(Boolean).join(" ") : p.caption ?? ""))
+            .map((p) => (p.kind === "story" ? [p.text, p.aside, p.question].filter(Boolean).join(" ") : p.caption ?? ""))
             .join(" ")}
         </p>
       </div>
