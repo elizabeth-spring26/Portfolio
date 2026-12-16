@@ -36,7 +36,7 @@ const spreads: { label: string; left: Page; right: Page }[] = [
       kind: "picture",
       src: "/journey/connecticut.webp",
       alt: "Watercolor of white clapboard houses and sailboats on the Connecticut shore",
-      caption: "I'm from Connecticut.",
+      caption: "and from Connecticut.",
     },
     right: {
       kind: "picture",
@@ -113,18 +113,18 @@ function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
             <Painting key={page.src} page={page} />
           </div>
           {page.caption && (
-            <p className="px-1 pb-0.5 pt-2.5 font-heading text-[13px] leading-snug text-ink/85 sm:pt-3 sm:text-base">
+            <p className="px-1 pb-0.5 pt-2 font-heading text-[10px] leading-snug text-ink/85 sm:pt-2.5 sm:text-xs">
               {page.caption}
             </p>
           )}
         </div>
       ) : (
         <div className="flex h-full flex-col justify-center px-5 py-4 sm:px-9">
-          <p className="label text-ink/50">{page.chapter}</p>
-          <p className="mt-2 font-heading text-lg leading-snug sm:mt-3 sm:text-[1.7rem]">{page.text}</p>
-          {page.aside && <p className="mt-2 text-xs leading-relaxed text-ink/75 sm:mt-3 sm:text-sm">{page.aside}</p>}
+          <p className="label text-[9px] text-ink/50">{page.chapter}</p>
+          <p className="mt-1.5 font-heading text-xs leading-snug sm:mt-2 sm:text-base">{page.text}</p>
+          {page.aside && <p className="mt-1.5 text-[10px] leading-relaxed text-ink/75 sm:mt-2 sm:text-xs">{page.aside}</p>}
           {page.question && (
-            <p className="mt-3 font-heading text-lg italic leading-snug text-cobalt sm:mt-4 sm:text-[1.7rem]">{page.question}</p>
+            <p className="mt-2 font-heading text-xs italic leading-snug text-cobalt sm:mt-3 sm:text-base">{page.question}</p>
           )}
         </div>
       )}
@@ -191,7 +191,7 @@ export function JourneySection() {
   const face = "absolute inset-0 overflow-hidden [backface-visibility:hidden]";
 
   return (
-    <section id="journey" aria-label="My story, as a book" className="relative py-2 md:py-4">
+    <section id="journey" aria-label="My story, as a book" className="relative pb-2 pt-6 md:pb-4 md:pt-8">
       <div className="shell">
         {/* The book rises off the table to face the screen, then starts turning its pages. */}
         <div className="[perspective:1400px]">

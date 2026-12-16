@@ -14,9 +14,16 @@ type Stat = {
 
 /**
  * Real, sourced numbers only. Every stat renders at the same size and weight;
- * sources sit below the label as quiet metadata.
+ * sources sit below the label as quiet metadata. Shown small, inside the hero
+ * beside her photo (she asked, Dec 2026), not as a big band of its own.
  */
 const stats: Stat[] = [
+  {
+    value: 3500,
+    suffix: "+",
+    label: "Attendees led",
+    sources: [],
+  },
   {
     value: 2,
     suffix: "M+",
@@ -73,37 +80,43 @@ function Count({ stat, start }: { stat: Stat; start: boolean }) {
   return <>{format(n, stat.prefix, stat.suffix)}</>;
 }
 
-export function ProofBar() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
+export function HeroStats({ style }: { style?: React.CSSProperties }) {
+  const ref = useRef<HTMLDListElement>(null);
+  const inView = useInView(ref, { once: true });
 
   return (
-    <section aria-label="Proof" className="relative z-10 pb-6 pt-4 md:pb-8 md:pt-6">
-      <div ref={ref} className="shell grid grid-cols-1 gap-x-6 gap-y-8 border-y border-dashed border-ink/25 py-8 sm:grid-cols-3">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <p className="tnum font-heading text-4xl font-light leading-none tracking-[0.04em] text-cobalt md:text-5xl">
-              <Count stat={s} start={inView} />
-            </p>
-            <p className="label mt-3 text-muted">{s.label}</p>
-            <ul className="mt-2 flex flex-wrap gap-x-3">
+    <dl
+      ref={ref}
+      aria-label="Proof"
+      style={style}
+      className="anim-fade-up grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-4 xl:grid-cols-2 xl:pl-8"
+    >
+      {stats.map((s) => (
+        <div key={s.label} className="flex flex-col">
+          <dt className="order-2 mt-1 font-mono text-[10px] uppercase leading-snug tracking-[0.14em] text-paper/60">
+            {s.label}
+          </dt>
+          <dd className="tnum order-1 font-heading text-xl font-light leading-none tracking-[0.04em] text-paper md:text-2xl">
+            <Count stat={s} start={inView} />
+          </dd>
+          {s.sources.length > 0 && (
+            <dd className="order-3 mt-1 flex flex-wrap gap-x-2.5">
               {s.sources.map((src) => (
-                <li key={src.href}>
-                  <a
-                    href={src.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-[10px] text-ink/55 transition-colors duration-300 hover:text-ink"
-                  >
-                    {src.label}
-                    <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
-                  </a>
-                </li>
+                <a
+                  key={src.href}
+                  href={src.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 font-mono text-[9px] text-paper/45 transition-colors duration-300 hover:text-paper"
+                >
+                  {src.label}
+                  <ArrowUpRight className="h-2 w-2" aria-hidden="true" />
+                </a>
               ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+            </dd>
+          )}
+        </div>
+      ))}
+    </dl>
   );
 }

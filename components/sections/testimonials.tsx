@@ -115,10 +115,9 @@ export function TestimonialsSection() {
   }, []);
 
   return (
-    <section id="testimonials" className="relative py-20 md:py-28">
+    <section id="testimonials" className="relative pb-20 pt-10 md:pb-28 md:pt-12">
       <div className="shell">
         <SectionHeading
-          index="03"
           label="Testimonials"
           title="In their words"
           italic="words"

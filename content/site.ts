@@ -12,6 +12,7 @@ export const story =
 export const navLinks = [
   { label: "work", href: "/#work" },
   { label: "about", href: "/#about" },
+  { label: "testimonials", href: "/testimonials" },
   { label: "contact", href: "/#contact" },
 ];
 
