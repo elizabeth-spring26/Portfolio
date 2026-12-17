@@ -158,8 +158,9 @@ const allProjects: Project[] = [
     },
   },
   {
+    // Never name the client (she asked, Dec 2026): he is anonymous everywhere.
     slug: "daily-cash-agent",
-    role: "Client project for David Reinfeld",
+    role: "Client project",
     stat: "Replaces checking 6 different bank accounts by hand.",
     mapTags: ["AI Agent", "Plaid", "Fintech"],
     media: "daily-cash-agent",
@@ -167,7 +168,7 @@ const allProjects: Project[] = [
     italic: "Cash",
     tags: ["AI Agent", "Plaid", "Fintech"],
     status: "Shipped",
-    meta: "2026 · Client project for David Reinfeld",
+    meta: "2026 · Client project",
     tldr: "One morning message replaces checking 6 different bank accounts by hand.",
     lines: [
       {

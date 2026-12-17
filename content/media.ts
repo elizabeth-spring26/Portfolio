@@ -63,14 +63,7 @@ export const media = {
   },
 
   // ── Testimonials ───────────────────────────────────────────────────
-  david: { src: "/testimonials/david.png", alt: "David Reinfeld", width: 88, height: 88 },
   brandon: { src: "/testimonials/brandon.png", alt: "Brandon", width: 88, height: 88 },
-  dailyCashShot: {
-    src: "/testimonials/daily-cash-agent.jpeg",
-    alt: "Telegram bot delivering a daily cash position report with current balance, pending charges, and net cash for the next day",
-    width: 739,
-    height: 1600,
-  },
 } satisfies Record<string, Media | null>;
 
 export type MediaKey = keyof typeof media;

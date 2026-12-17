@@ -1,7 +1,7 @@
 /**
  * A recreated Telegram-style report from the Daily Cash Agent, built in HTML.
- * The figures are invented sample data and are labelled as such; the real
- * client screenshot stays only in the testimonial lightbox.
+ * The figures are invented sample data and are labelled as such. Never
+ * show the real client screenshot.
  */
 const rows = [
   { label: "Current balance", value: "$12,480.00" },

@@ -59,7 +59,7 @@ to read case studies that prove it.
 - `/components/ui/fade-up.tsx` — Framer Motion scroll reveal (y 30→0, 0.8s, once)
 - `/public/headshot.jpg` — Hero portrait (9:16 source)
 - `/public/projects/buildathon.png` — Hackathon photo
-- `/public/testimonials/` — Avatars + the Daily Cash Agent screenshot
+- `/public/testimonials/` — Brandon's avatar
 - `/pic_example/` — Raw source photos
 
 ## Design system
@@ -115,8 +115,8 @@ to read case studies that prove it.
   pill with their own spacing.
 - Daily Cash uses `<CashCard />` (`components/ui/cash-card.tsx`): a recreated
   Telegram message with clearly fake numbers ($12,480.00 / $1,215.40 /
-  $11,264.60) and a visible "Sample data" tag. The real redacted screenshot
-  appears only as the testimonial thumbnail and lightbox.
+  $11,264.60) and a visible "Sample data" tag. The same card sits in
+  the client testimonial; the real screenshot is not used anywhere (Dec 2026).
 - The law firm project uses `<IntakeCard />` (`components/ui/intake-card.tsx`): a
   recreated Part 2 of the intake form showing an answer and the **AI follow-up**
   question, with sample answers and a "Sample data" tag. **No client name or logo
@@ -125,7 +125,7 @@ to read case studies that prove it.
 ## Testimonials
 
 - Each card: a short pull quote (exact excerpt, ellipsis) in large italic serif,
-  then the full verbatim quote below in small regular text. David's pull quote:
+  then the full verbatim quote below in small regular text. The Daily Cash client's pull quote:
   "an incredibly valuable tool… I would recommend her without hesitation."
 
 ## Content Rules — CRITICAL
@@ -169,10 +169,9 @@ to read case studies that prove it.
   That line reads "Running partnerships at Babson's AI Lab, The Generator
   (Anthropic, OpenAI, Cursor, GitHub)" (parentheses, no "with").
   Don't "fix" either one to match the lines above.
-- The Daily Cash Agent was not built for a fuels company. David's own title
-  ("Co-founder, Metal Fuels") stays on his testimonial attribution only. He is
-  named in full as **David Reinfeld**: his testimonial name links to his
-  LinkedIn, and the project meta reads "2026 · Client project for David Reinfeld".
+- **No client names anywhere** (she asked, Dec 2026). The Daily Cash Agent client is
+  anonymous: no name, photo, company, or LinkedIn link. His testimonial is attributed to
+  "Anonymous client / Co-founder", and the project meta reads "2026 · Client project".
 - Testimonial quotes are **verbatim**. Do not fix grammar, shorten, or add new
   ones. Brandon's "venture too" and missing terminal period are intentional.
 - No "Thinking" section until a real article exists. No resume links until
@@ -190,7 +189,6 @@ to read case studies that prove it.
 - The drawer (below 1100px) sits under the header (`z-[45]` vs `z-50`) so the X
   stays visible. It locks body scroll, closes on Escape/backdrop/link, and is `inert`
   when closed.
-- The testimonial lightbox returns focus to the thumbnail that opened it.
 - Proof bar count-up: server HTML ships the real numbers; the client zeroes them
   while off screen and tweens once on view.
 - `themeColor` belongs on the `viewport` export, never on `metadata`.
