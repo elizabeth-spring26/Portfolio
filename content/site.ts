@@ -5,9 +5,9 @@ export const site = {
   resume: null as string | null,
 };
 
-/** Her words, verbatim. Hero and About. */
+/** Her words (Dec 2026), grammar only touched up. About card. */
 export const story =
-  "I'm Elizabeth Tran: a people person, AI native, and experimentalist. My parents grew up in Vietnam, I grew up in Connecticut, and now I'm at Babson building with AI, with my eyes on the city.";
+  "I'm Elizabeth Tran. I've loved building since high school, which is why I came to Babson. I would describe myself as a creative technologist, a people person, and an experimentalist.";
 
 export const navLinks = [
   { label: "work", href: "/#work" },
