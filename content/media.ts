@@ -61,9 +61,6 @@ export const media = {
     position: "50% 70%",
     video: "/projects/squishy.mp4",
   },
-
-  // ── Testimonials ───────────────────────────────────────────────────
-  brandon: { src: "/testimonials/brandon.png", alt: "Brandon", width: 88, height: 88 },
 } satisfies Record<string, Media | null>;
 
 export type MediaKey = keyof typeof media;

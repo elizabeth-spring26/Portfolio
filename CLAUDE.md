@@ -59,7 +59,6 @@ to read case studies that prove it.
 - `/components/ui/fade-up.tsx` — Framer Motion scroll reveal (y 30→0, 0.8s, once)
 - `/public/headshot.jpg` — Hero portrait (9:16 source)
 - `/public/projects/buildathon.png` — Hackathon photo
-- `/public/testimonials/` — Brandon's avatar
 - `/pic_example/` — Raw source photos
 
 ## Design system
@@ -172,8 +171,10 @@ to read case studies that prove it.
 - **No client names anywhere** (she asked, Dec 2026). The Daily Cash Agent client is
   anonymous: no name, photo, company, or LinkedIn link. His testimonial is attributed to
   "Anonymous client / Co-founder", and the project meta reads "2026 · Client project".
+- The AI Agents Course student is anonymous too (she asked, Dec 2026): "Anonymous
+  student", no name, photo, or links (the course page, portfolio and repo all name him).
 - Testimonial quotes are **verbatim**. Do not fix grammar, shorten, or add new
-  ones. Brandon's "venture too" and missing terminal period are intentional.
+  ones. The student's "venture too" and missing terminal period are intentional.
 - No "Thinking" section until a real article exists. No resume links until
   `site.resume` points at a real `/public/resume.pdf`.
 - Do not include the hostess/server role at Old Street Hotpot anywhere.

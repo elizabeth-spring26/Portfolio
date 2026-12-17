@@ -1,35 +1,13 @@
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/editorial";
-import { media } from "@/content/media";
 import { CashCard } from "@/components/ui/cash-card";
 import { FadeUp } from "@/components/ui/fade-up";
 
-const brandonLinks = [
-  { label: "Course page", href: "https://student-page-share.lovable.app/" },
-  { label: "Brandon's portfolio", href: "https://brandons-website-eight.vercel.app/" },
-  { label: "Restaurant agent repo", href: "https://github.com/Brandon455345/Duchess" },
-];
-
-function Attribution({
-  src,
-  name,
-  meta,
-}: {
-  /** Leave out for anonymous quotes. */
-  src?: string;
-  name: string;
-  meta: string;
-}) {
+/** Both people are anonymous: no name, photo, company, or identifying link. */
+function Attribution({ name, meta }: { name: string; meta: string }) {
   return (
-    <figcaption className="mt-8 flex items-center gap-3">
-      {src && (
-        <Image src={src} alt={name} width={44} height={44} className="h-10 w-10 rounded-full object-cover" />
-      )}
-      <div>
-        <cite className="block text-sm not-italic">{name}</cite>
-        <span className="label text-[10px] text-muted">{meta}</span>
-      </div>
+    <figcaption className="mt-8">
+      <cite className="block text-sm not-italic">{name}</cite>
+      <span className="label text-[10px] text-muted">{meta}</span>
     </figcaption>
   );
 }
@@ -85,7 +63,7 @@ export function TestimonialsSection() {
             </figure>
           </FadeUp>
 
-          {/* Brandon */}
+          {/* AI Agents Course student: anonymous. */}
           <FadeUp className="rounded-[4px] border border-dashed border-ink/25 bg-mist/50 p-7 md:p-9" delay={0.08}>
             <figure>
               <p className="label text-muted">Student · AI Agents Course</p>
@@ -108,27 +86,10 @@ export function TestimonialsSection() {
                 <p className="mt-2 text-sm text-muted">
                   Agent fundamentals, Claude Code, and building and selling his first AI agent.
                 </p>
-                <ul className="mt-3 space-y-1">
-                  {brandonLinks.map((l) => (
-                    <li key={l.href}>
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] text-ink/70 underline-offset-4 transition-colors duration-300 hover:text-ink hover:underline"
-                      >
-                        {l.label}
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               </details>
 
-
               <Attribution
-                src={media.brandon.src}
-                name="Brandon"
+                name="Anonymous student"
                 meta="High school student · AI Agents Course"
               />
             </figure>
