@@ -3,7 +3,6 @@ import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { WatercolorDefs } from "@/components/scenery/watercolor";
-import { CursorTrail } from "@/components/ui/cursor-trail";
 
 // Jost (variable, latin) self-hosted: fetching it from Google failed on Vercel builds.
 const jost = localFont({
@@ -60,7 +59,6 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        <CursorTrail />
       </body>
     </html>
   );

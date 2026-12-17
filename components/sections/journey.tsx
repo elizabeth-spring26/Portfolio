@@ -1,21 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
  * Her story as a small picture book, told in her words. Each spread is two
  * pages; a page is a painting with a caption, or a page of story text.
- * Turning a page flips a leaf around the spine. Paintings generated with
- * Higgsfield in one watercolor series (public/journey). Arrow buttons, the
- * dots, a click on either page, the arrow keys and a swipe all turn pages;
- * reduced motion turns them instantly. While it is on screen the book also
- * riffles fast through every page as it arrives, flips back to the start, then
- * keeps turning its own pages, like a short animation; it pauses while hovered or
- * focused and stops for good once the reader turns a page themselves.
- * Reduced motion turns autoplay off.
+ * Paintings generated with Higgsfield in one watercolor series
+ * (public/journey). Arrow buttons, the dots, a click on either page, the arrow
+ * keys and a swipe all change the page. Pages change in place: no flip
+ * animation and no autoplay (she removed both, Dec 2026).
  */
 type Page =
   | { kind: "picture"; src: string; alt: string; caption?: string }
@@ -133,105 +128,33 @@ function PageView({ page, side }: { page: Page; side: "left" | "right" }) {
   );
 }
 
-type Turn = { dir: 1 | -1; to: number };
-
 export function JourneySection() {
-  const reduce = useReducedMotion();
   const [at, setAt] = useState(0);
-  const [turn, setTurn] = useState<Turn | null>(null);
+  // Announce pages only once the reader has changed one.
+  const [touched, setTouched] = useState(false);
   const touchX = useRef<number | null>(null);
-  const bookRef = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [auto, setAuto] = useState(true);
-  const [arrived, setArrived] = useState(false);
-  const turned = useRef(false);
-  // On arrival the book riffles through every page fast, then flips back to the start.
-  const [riffle, setRiffle] = useState(true);
-
-  // Autoplay only while the book is on screen.
-  useEffect(() => {
-    const el = bookRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.6 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // Turn a page every few seconds; hold the last spread longer, then start over.
-  useEffect(() => {
-    if (!riffle || !auto || reduce || !arrived || !inView || turn) return;
-    const id = window.setTimeout(() => {
-      if (at < LAST) return go(at + 1);
-      setRiffle(false);
-      go(0);
-    }, at === 0 ? 120 : 60);
-    return () => window.clearTimeout(id);
-  });
-
-  useEffect(() => {
-    if (riffle || !auto || reduce || !arrived || !inView || paused || turn) return;
-    const wait = !turned.current ? 1600 : at === LAST ? 4000 : 2800;
-    const id = window.setTimeout(() => {
-      turned.current = true;
-      go(at === LAST ? 0 : at + 1);
-    }, wait);
-    return () => window.clearTimeout(id);
-  });
-
-  /** A page turn the reader asked for ends autoplay. */
-  const userGo = (to: number) => {
-    setAuto(false);
-    setRiffle(false);
-    go(to);
-  };
 
   const go = (to: number) => {
-    if (turn || to === at || to < 0 || to > LAST) return;
-    if (reduce) return setAt(to);
-    setTurn({ dir: to > at ? 1 : -1, to });
+    if (to === at || to < 0 || to > LAST) return;
+    setTouched(true);
+    setAt(to);
   };
-  const finish = () => {
-    if (!turn) return;
-    setAt(turn.to);
-    setTurn(null);
-  };
-
-  // What lies under the turning leaf on each side.
-  const under = {
-    left: spreads[turn?.dir === -1 ? turn.to : at].left,
-    right: spreads[turn?.dir === 1 ? turn.to : at].right,
-  };
-  const face = "absolute inset-0 overflow-hidden [backface-visibility:hidden]";
 
   return (
     <section id="journey" aria-label="My story, as a book" className="relative pb-2 pt-6 md:pb-4 md:pt-8">
       <div className="shell">
-        {/* The book rises off the table to face the screen, then starts turning its pages. */}
-        <div className="[perspective:1400px]">
-        <motion.div
-          ref={bookRef}
-          className="relative mx-auto w-full max-w-[560px] [perspective:2200px]"
-          style={{ transformOrigin: "50% 100%" }}
-          initial={{ rotateX: 62, scale: 0.72, y: 70 }}
-          whileInView={{ rotateX: 0, scale: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          onAnimationComplete={() => setArrived(true)}
-          onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
-          onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
+        <div
+          className="relative mx-auto w-full max-w-[560px]"
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") userGo(at + 1);
-            if (e.key === "ArrowLeft") userGo(at - 1);
+            if (e.key === "ArrowRight") go(at + 1);
+            if (e.key === "ArrowLeft") go(at - 1);
           }}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
             if (touchX.current === null) return;
             const dx = e.changedTouches[0].clientX - touchX.current;
             touchX.current = null;
-            if (Math.abs(dx) > 40) userGo(at + (dx < 0 ? 1 : -1));
+            if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1));
           }}
         >
           {/* Page edges stacked under the book */}
@@ -241,57 +164,26 @@ export function JourneySection() {
           <div className="relative grid aspect-[2/1.35] grid-cols-2 rounded-[4px] sm:aspect-[2/1.1]">
             <button
               type="button"
-              onClick={() => userGo(at - 1)}
+              onClick={() => go(at - 1)}
               disabled={at === 0}
               aria-label="Previous page"
               className="relative overflow-hidden rounded-l-[4px] text-left disabled:cursor-default"
             >
-              <PageView page={under.left} side="left" />
+              <PageView page={spreads[at].left} side="left" />
             </button>
             <button
               type="button"
-              onClick={() => userGo(at + 1)}
+              onClick={() => go(at + 1)}
               disabled={at === LAST}
               aria-label="Next page"
               className="relative overflow-hidden rounded-r-[4px] text-left disabled:cursor-default"
             >
-              <PageView page={under.right} side="right" />
+              <PageView page={spreads[at].right} side="right" />
             </button>
 
             {/* The spine */}
             <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink/20" aria-hidden="true" />
-
-            {/* The leaf being turned */}
-            {turn && (
-              <motion.div
-                className={cn(
-                  "pointer-events-none absolute inset-y-0 w-1/2 [transform-style:preserve-3d]",
-                  turn.dir === 1 ? "right-0 origin-left" : "left-0 origin-right"
-                )}
-                initial={{ rotateY: 0 }}
-                animate={{ rotateY: turn.dir === 1 ? -180 : 180 }}
-                transition={{ duration: riffle ? 0.32 : 0.5, ease: [0.645, 0.045, 0.355, 1] }}
-                onAnimationComplete={finish}
-                aria-hidden="true"
-              >
-                <div className={cn(face, turn.dir === 1 ? "rounded-r-[4px]" : "rounded-l-[4px]")}>
-                  {turn.dir === 1 ? (
-                    <PageView page={spreads[at].right} side="right" />
-                  ) : (
-                    <PageView page={spreads[at].left} side="left" />
-                  )}
-                </div>
-                <div className={cn(face, "[transform:rotateY(180deg)]", turn.dir === 1 ? "rounded-l-[4px]" : "rounded-r-[4px]")}>
-                  {turn.dir === 1 ? (
-                    <PageView page={spreads[turn.to].left} side="left" />
-                  ) : (
-                    <PageView page={spreads[turn.to].right} side="right" />
-                  )}
-                </div>
-              </motion.div>
-            )}
           </div>
-        </motion.div>
         </div>
 
         {/* Preload every painting at the size the pages use */}
@@ -307,7 +199,7 @@ export function JourneySection() {
         <div className="mx-auto mt-4 flex max-w-[560px] items-center justify-between">
           <button
             type="button"
-            onClick={() => userGo(at - 1)}
+            onClick={() => go(at - 1)}
             disabled={at === 0}
             className="label rounded-full border border-ink/25 px-4 py-2 transition-colors duration-300 hover:border-ink disabled:opacity-30 disabled:hover:border-ink/25"
           >
@@ -318,7 +210,7 @@ export function JourneySection() {
               <button
                 key={s.label}
                 type="button"
-                onClick={() => userGo(k)}
+                onClick={() => go(k)}
                 aria-label={`Page ${k + 1}: ${s.label}`}
                 aria-current={k === at ? "step" : undefined}
                 className="flex h-6 w-6 items-center justify-center"
@@ -334,14 +226,14 @@ export function JourneySection() {
           </div>
           <button
             type="button"
-            onClick={() => userGo(at + 1)}
+            onClick={() => go(at + 1)}
             disabled={at === LAST}
             className="label rounded-full border border-ink/25 px-4 py-2 transition-colors duration-300 hover:border-ink disabled:opacity-30 disabled:hover:border-ink/25"
           >
             Next →
           </button>
         </div>
-        <p className="sr-only" aria-live={auto ? "off" : "polite"}>
+        <p className="sr-only" aria-live={touched ? "polite" : "off"}>
           Page {at + 1} of {spreads.length}:{" "}
           {[spreads[at].left, spreads[at].right]
             .map((p) => (p.kind === "story" ? [p.text, p.aside, p.question].filter(Boolean).join(" ") : p.caption ?? ""))

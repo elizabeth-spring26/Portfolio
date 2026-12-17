@@ -23,9 +23,8 @@ to read case studies that prove it.
   Selected work → About (one compact card) → Contact**. Testimonials are **not** a home
   section (she asked, Dec 2026): they live at `/testimonials`, linked from the nav. The
   numbers are not a big proof band: `HeroStats` (`proof.tsx`) shows 3,500+ attendees led,
-  2M+, $100K and 3,000+ small on a black band right under the hero, counting up on view. A cursor trail of
-  floating, popping bubbles + ring (`components/ui/cursor-trail.tsx`, mouse only, off under reduced motion)
-  is mounted in the layout; she asked for something to see when the cursor moves. She also asked (Dec 2026) for
+  2M+, $100K and 3,000+ small on a black band right under the hero, counting up on view. **No cursor trail or
+  bubbles** (she removed them, Dec 2026). She also asked (Dec 2026) for
   no long scenery bands before the work, and no
   "Design themes" / colour palette section or "From the rice fields to the
   skyline" line anywhere.
@@ -48,9 +47,8 @@ to read case studies that prove it.
   (shown outright, no hover reveal). "and from Connecticut." (continues the Vietnam page; replaced "I'm from Connecticut.", Dec 2026; book text is kept small); "I always wanted to be
   around more people building, which is why I came to Babson." (no "#1 school for
   entrepreneurship", she removed it Dec 2026; no degree line here, it is in the hero); "Now I'm building"; "Next, I want to be in the city. Which one?" Captions are upright, not italic.
-  Animation (she asked, Dec 2026): on scroll into view the book rises quickly to face the
-  screen, riffles fast through every page, flips back to the start, then turns its own pages every ~3s, looping; it pauses on hover/focus
-  and stops once the reader turns a page; reduced motion disables it. `journey.tsx` is a flip-book between the hero
+  **No flip animation or autoplay** (she removed both, Dec 2026): pages change in place,
+  only when the reader asks. `journey.tsx` is a picture book between the hero
   and Selected work, with no heading or section number of its own (painting left
   page, chapter right page; she asked for this, Dec 2026); `city.webp`
   is the contact backdrop, and the lantern thread ends on its painted lantern
