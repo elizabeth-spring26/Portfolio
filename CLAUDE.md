@@ -147,6 +147,11 @@ to read case studies that prove it.
   "Business · Applied AI"; About uses the full degree. Never "Technology
   Entrepreneurship". Her client work is **not** "a business" and not "a consulting
   practice". Say she built AI workflows for two paying clients.
+- **Technical detail** (she asked, Dec 2026, for more technical roles): a project's `tech`
+  in `projects.ts` adds Stack / Why this stack / My part to the end of its page, in her
+  words. Newsletter Research Agent and Expense Tracking API were added then, last on the map.
+  Never name her Daily Cash collaborator. There, AI only formats the Telegram message, never
+  the calculations. The law firm tool does not list the Claude API (she didn't really use it).
 - No availability line ("Open to Summer 2027 …") anywhere. She removed it.
 - She is **Partnerships Lead** at The Generator (Babson's AI lab) and Student
   Lead for the AI & Small Business Bootcamp. That bootcamp must always include

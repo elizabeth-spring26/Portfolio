@@ -30,8 +30,15 @@ export type WriteupSection = {
 /** A case study written out in full, rendered instead of the auto-built sections. */
 export type Writeup = {
   sections: WriteupSection[];
-  builtWith: string[];
-  /** Muted note after the "Built with" line. */
+};
+
+/** The technical part of a project page: what it is built with, why, and her part in it. */
+export type Tech = {
+  stack: string[];
+  why: string;
+  /** What she built herself, on shared projects. */
+  part?: string;
+  /** Muted note under the stack. */
   note?: string;
 };
 
@@ -69,6 +76,8 @@ export type Project = {
   /** Full browser-tab / link-preview title, when it should differ from the default. */
   metaTitle?: string;
   writeup?: Writeup;
+  /** Stack, "Why this stack" and "My part", shown at the end of the project page. */
+  tech?: Tech;
   image?: ProjectImage | Media;
   /** A built-in HTML visual used instead of a photo. */
   visual?: "cash-card" | "intake-card";
@@ -99,12 +108,12 @@ const allProjects: Project[] = [
     slug: "law-firm-intake",
     role: "Client project",
     stat: "15–20 weekly inquiries for a three-attorney firm",
-    mapTags: ["Process mapping", "Claude API", "Client project"],
+    mapTags: ["Process mapping", "TypeScript", "Client project"],
     media: "law-firm-intake",
     visual: "intake-card",
     title: "AI Intake Tool for a Three-Attorney Law Firm",
     italic: "Intake",
-    tags: ["Process mapping", "Claude API", "Client project"],
+    tags: ["Process mapping", "TypeScript", "Client project"],
     status: "In testing",
     meta: "Client project · Boston, MA",
     tldr: "A screening form and dashboard for a three-attorney employment law firm",
@@ -146,14 +155,25 @@ const allProjects: Project[] = [
         },
         {
           heading: "What changed after feedback",
-          body: "In two demos with the attorneys, we reworded questions to be plainer, cut questions they said weren't needed, and removed a heading that was only for internal use. They also asked for a way to see which attorney reviewed each inquiry, which we're planning to add.",
+          body: "In two demos with the attorneys, we reworded questions to be plainer, cut questions they said weren't needed, and removed a heading that was only for internal use. They also asked for a way to see which attorney reviewed each inquiry, so I built \"Seen by\" tracking.",
         },
         {
           heading: "Where it stands",
           body: "The attorneys are testing the demo before it goes live. Next step is going live and comparing screening time before and after.",
         },
       ],
-      builtWith: ["Claude API", "Cloudflare"],
+    },
+    tech: {
+      stack: [
+        "TypeScript",
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "Turnstile",
+        "Cloudflare Access",
+        "Resend",
+      ],
+      why: "TypeScript adds type checking to JavaScript, which catches data mistakes before the code runs. That matters when handling confidential client inquiries. Cloudflare kept the app simple, low-cost and secure by default: Turnstile blocks bots, Workers validate every submission on the server, D1 stores inquiries before any email is sent so nothing gets lost, and Cloudflare Access limits the dashboard to the firm's attorneys.",
+      part: "Co-developed with a technical partner. I built status history, \"Seen by\" tracking, comments, settings, and the email layout and privacy review.",
       note: "Only attorneys can sign in to the dashboard.",
     },
   },
@@ -189,6 +209,18 @@ const allProjects: Project[] = [
       },
     ],
     visual: "cash-card",
+    tech: {
+      stack: [
+        "JavaScript (Node.js)",
+        "Plaid API",
+        "Google Sheets API",
+        "Telegram Bot API",
+        "GitHub Actions",
+        "Google Cloud Scheduler",
+      ],
+      why: "The bot's job is mostly talking to other services: pulling bank data from Plaid, reading bills from a Google Sheet, and sending a Telegram message. Node.js handles that kind of work well, because it can wait on several API calls at once, and each of these services has solid Node libraries. The daily job runs on GitHub Actions, triggered by Google Cloud Scheduler so the report arrives on time every morning, even across daylight saving changes. AI puts the report in the right format for Telegram, but there's no AI in the calculations, on purpose: financial numbers need to be exact and repeatable.",
+      part: "Built with a collaborator. I focused on the secure bank connection, transaction syncing, scheduling, and quarterly tax reconciliation.",
+    },
   },
   {
     slug: "babson-ai-hackathon",
@@ -255,6 +287,35 @@ const allProjects: Project[] = [
     media: "squishy-shop",
     tags: [],
     lines: [],
+  },
+  {
+    slug: "newsletter-research-agent",
+    title: "AI Newsletter Research Agent",
+    italic: "Newsletter",
+    stat: "Cut newsletter prep from about 2 hours to about 30 minutes.",
+    mapTags: ["Python", "Search API", "LLM"],
+    media: "newsletter-research-agent",
+    tags: [],
+    lines: [],
+    tech: {
+      stack: ["Python", "Search API", "LLM"],
+      why: "This project is all data and AI: searching for recent news, parsing results, filtering trusted sources, and summarizing with an LLM. Python is the standard for that work. It takes only a few lines to call APIs and handle the results, and it's easy to adjust as the workflow changes.",
+    },
+  },
+  {
+    slug: "expense-tracking-api",
+    title: "Expense Tracking API",
+    italic: "Expense",
+    role: "Learning project",
+    stat: "Create, list and filter expenses, with input validation and automated tests.",
+    mapTags: ["Java 21", "Spring Boot", "JUnit"],
+    media: "expense-tracking-api",
+    tags: [],
+    lines: [],
+    tech: {
+      stack: ["Java 21", "Spring Boot", "Spring Data JPA", "H2", "JUnit/MockMvc"],
+      why: "I built this to learn how structured backend systems work. Java's static typing and Spring Boot's layered design (controller, repository, database) make the architecture clear and easy to test. It takes more setup than Python, but it's what many companies use for long-lived backend systems.",
+    },
   },
 ];
 

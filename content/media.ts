@@ -61,6 +61,9 @@ export const media = {
     position: "50% 70%",
     video: "/projects/squishy.mp4",
   },
+  // No pictures yet: both show a painted placeholder.
+  "newsletter-research-agent": null,
+  "expense-tracking-api": null,
 } satisfies Record<string, Media | null>;
 
 export type MediaKey = keyof typeof media;

@@ -10,7 +10,7 @@ import { FadeUp } from "@/components/ui/fade-up";
 import { CashCard } from "@/components/ui/cash-card";
 import { VideoTile } from "@/components/ui/video-tile";
 import { media, type Media } from "@/content/media";
-import { caseStudies, getProject, type Project, type Writeup } from "@/content/projects";
+import { caseStudies, getProject, type Project, type Tech, type Writeup } from "@/content/projects";
 import { site } from "@/content/site";
 
 type Params = { params: { slug: string } };
@@ -98,20 +98,38 @@ function WriteupBody({ writeup }: { writeup: Writeup }) {
         </div>
       ))}
 
-      <div className="flex flex-col gap-4 border-t border-stroke py-10 md:grid md:grid-cols-12">
-        <p className="label text-muted md:col-span-4">Built with</p>
+    </div>
+  );
+}
+
+/** Stack, why it was chosen, and her part. The same block closes every project that has one. */
+function TechBody({ tech }: { tech: Tech }) {
+  const rows = [
+    { heading: "Why this stack", text: tech.why },
+    ...(tech.part ? [{ heading: "My part", text: tech.part }] : []),
+  ];
+  return (
+    <FadeUp>
+      <section className="grid gap-4 border-t border-stroke py-10 md:grid-cols-12">
+        <h2 className="text-2xl tracking-tight md:col-span-4 md:text-3xl">Stack</h2>
         <div className="md:col-span-8">
           <ul className="flex flex-wrap gap-2">
-            {writeup.builtWith.map((t) => (
+            {tech.stack.map((t) => (
               <li key={t}>
                 <StatusPill status={t} />
               </li>
             ))}
           </ul>
-          {writeup.note && <p className="mt-4 text-sm text-muted">{writeup.note}</p>}
+          {tech.note && <p className="mt-4 text-sm text-muted">{tech.note}</p>}
         </div>
-      </div>
-    </div>
+      </section>
+      {rows.map((r) => (
+        <section key={r.heading} className="grid gap-4 border-t border-stroke py-10 md:grid-cols-12">
+          <h2 className="text-2xl tracking-tight md:col-span-4 md:text-3xl">{r.heading}</h2>
+          <p className="text-lg leading-relaxed md:col-span-8">{r.text}</p>
+        </section>
+      ))}
+    </FadeUp>
   );
 }
 
@@ -221,7 +239,7 @@ export default function CaseStudy({ params }: Params) {
           {project.writeup ? (
             <WriteupBody writeup={project.writeup} />
           ) : (
-          <div className="mt-16 md:mt-24">
+          <div className={sections.length ? "mt-16 md:mt-24" : "mt-14"}>
             {sections.map((s, idx) => (
               <div key={s.label}>
                 <FadeUp>
@@ -261,6 +279,8 @@ export default function CaseStudy({ params }: Params) {
             ))}
           </div>
           )}
+
+          {project.tech && <TechBody tech={project.tech} />}
 
           {project.writeup && (
             <a

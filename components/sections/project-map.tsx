@@ -25,6 +25,8 @@ const LAYOUT: Record<string, { place: string; aspect: string }> = {
   "babson-ai-hackathon": { place: "lg:col-span-5 lg:col-start-7 lg:mt-10", aspect: "aspect-[3/2]" },
   "small-business-ai-bootcamp": { place: "lg:col-span-5 lg:col-start-1 lg:-mt-4", aspect: "aspect-[3/2]" },
   "squishy-shop": { place: "lg:col-span-3 lg:col-start-8 lg:mt-4", aspect: "aspect-[9/16] max-w-[320px] sm:max-w-none" },
+  "newsletter-research-agent": { place: "lg:col-span-4 lg:col-start-2", aspect: "aspect-[4/3]" },
+  "expense-tracking-api": { place: "lg:col-span-4 lg:col-start-8 lg:mt-10", aspect: "aspect-[4/3]" },
 };
 const FALLBACK = { place: "lg:col-span-4", aspect: "aspect-[4/3]" };
 
